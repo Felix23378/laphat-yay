@@ -54,9 +54,9 @@ export const TRANSLATIONS = {
     thankYouTipOnlyBody:
       "သင့်ရဲ့ အားပေးမှုက နောက်ထပ် အသုံးဝင်ဖိုင်တွေ ဆက်လက်မျှဝေဖို့ အားအင်ဖြစ်စေပါတယ်။ ကျေးဇူးအများကြီးတင်ပါတယ်ဗျာ!",
     btnBackHome: "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်",
-    invalidResourceTitle: "ဖိုင်လင့်ခ် မပြည့်စုံပါ",
+    invalidResourceTitle: "လင့်ခ်အပြည့်အစုံ လိုအပ်ပါသည်",
     invalidResourceBody:
-      "ဖွင့်လိုက်သော လင့်ခ်သည် ပျက်စီးနေနိုင်ပါသည်။ Facebook Post မှ လင့်ခ်ကို ပြန်လည်နှိပ်ပေးပါ။",
+      "ဤစာမျက်နှာကို တိုက်ရိုက် ဝင်ရောက်၍မရပါ။ ကျေးဇူးပြု၍ Facebook Post တွင် မျှဝေထားသော ဖိုင်လင့်ခ်ကို တိုက်ရိုက်နှိပ်၍ ဖွင့်ပေးပါ။",
 
     // Link Builder Page
     builderPageTitle: "Facebook Post အတွက် လင့်ခ်ပြုလုပ်ရန် — လက်ဖက်ရည်တိုက်ပါ",
@@ -143,9 +143,9 @@ export const TRANSLATIONS = {
     thankYouTipOnlyBody:
       "Your kindness keeps free resources coming for the community. Thank you so much for your support!",
     btnBackHome: "Back to Home",
-    invalidResourceTitle: "Resource link looks incomplete",
+    invalidResourceTitle: "Valid Resource Link Required",
     invalidResourceBody:
-      "This download link seems invalid or corrupted. Please try clicking the link from the Facebook post again.",
+      "This page cannot be accessed directly. Please open the resource using the link shared on the Facebook post.",
 
     // Link Builder Page
     builderPageTitle: "Facebook Link Builder — Buy Me a Laphat Yay",

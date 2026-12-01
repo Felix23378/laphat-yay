@@ -75,47 +75,6 @@
 
       <!-- Main Step Card -->
       <main class="main-card" aria-live="polite">
-        <!-- HOME (Bare URL without a generated resource link) -->
-        <section id="stepHome" class="step-section">
-          <div class="hero-tea">
-            <div class="tea-art-wrap">
-              <img
-                src="./assets/laphat-yay.svg"
-                alt="Myanmar Laphat Yay Tea Cup"
-                width="152"
-                height="135"
-              />
-            </div>
-            <h1 class="prompt-heading" data-i18n="homeWelcomeTitle">
-              လက်ဖက်ရည်တိုက်ပါ မှ ကြိုဆိုပါတယ် ☕
-            </h1>
-            <p class="prompt-subtitle" data-i18n="homeWelcomeBody"></p>
-          </div>
-
-          <div class="post-download-actions" style="margin-top: 8px; padding-top: 0; border-top: none;">
-            <button
-              id="btnDirectTip"
-              type="button"
-              class="choice-btn choice-btn-yes"
-              style="max-width: 420px;"
-            >
-              <span class="choice-main-label" data-i18n="btnDirectTip">
-                လက်ဖက်ရည်တစ်ခွက် တိုက်မယ် ☕
-              </span>
-            </button>
-            <a
-              id="btnHomeFb"
-              class="btn-fb-outline"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span aria-hidden="true">👍</span>
-              <span data-i18n="followFbBtn">Facebook Page တွင် ဆက်လက်အားပေးရန်</span>
-            </a>
-          </div>
-        </section>
-
         <!-- STEP 1: Resource Info & Yes/No Laphat Yay Prompt (Generated Links Only) -->
         <section id="stepLanding" class="step-section">
           <div class="resource-box">
@@ -330,12 +289,14 @@
           </div>
         </section>
 
-        <!-- Fallback Error State for Broken Links -->
+        <!-- Blocked / Invalid Link State -->
         <section id="stepError" class="step-section">
           <div class="error-panel">
-            <div style="font-size: 2.5rem;" aria-hidden="true">🫖</div>
-            <h2 data-i18n="invalidResourceTitle">ဖိုင်လင့်ခ် မပြည့်စုံပါ</h2>
-            <p data-i18n="invalidResourceBody"></p>
+            <div style="font-size: 2.5rem;" aria-hidden="true">🔒</div>
+            <h1 style="margin: 8px 0; font-size: 1.28rem; color: var(--tea-dark);" data-i18n="invalidResourceTitle">
+              လင့်ခ်အပြည့်အစုံ လိုအပ်ပါသည်
+            </h1>
+            <p style="margin: 0 auto; max-width: 440px; color: var(--text-muted);" data-i18n="invalidResourceBody"></p>
           </div>
         </section>
       </main>

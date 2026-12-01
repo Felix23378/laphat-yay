@@ -50,8 +50,8 @@ function resolveRoute() {
       : { mode: "invalid", resource: null };
   }
 
-  // Bare root URL (no generated ?d= or ?r= link): show welcome / direct-tip home
-  return { mode: "home", resource: null };
+  // Bare root URL (no generated ?d= or ?r= link): block direct access to avoid confusion
+  return { mode: "invalid", resource: null };
 }
 
 function showToast(message) {
@@ -423,11 +423,12 @@ function init() {
   bindEvents();
   applyTranslations();
 
+  const brandPill = document.getElementById("creatorBrandLink");
   if (route.mode === "resource") {
+    if (brandPill) brandPill.style.visibility = "visible";
     goToStep("landing");
-  } else if (route.mode === "home") {
-    goToStep("home");
   } else {
+    if (brandPill) brandPill.style.visibility = "hidden";
     goToStep("error");
   }
 }
