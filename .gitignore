@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# Keep creator link builder strictly private on your local Mac (never published to GitHub Pages)
+builder.html
+js/builder.js
