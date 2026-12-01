@@ -1,12 +1,1 @@
-{
-  "excel-budget": {
-    "creatorId": "owner",
-    "titleMy": "လစဉ် ဝင်ငွေ/ထွက်ငွေ မှတ်တမ်း Excel Template",
-    "titleEn": "Monthly Income & Expense Excel Template",
-    "descMy": "ဖုန်းနှင့် ကွန်ပျူတာ နှစ်မျိုးလုံးတွင် အလွယ်တကူ အသုံးပြုနိုင်သော မြန်မာကျပ်ငွေ စာရင်းဇယား။",
-    "descEn": "Ready-to-use MMK monthly budget sheet compatible with mobile and desktop.",
-    "fileBadge": "XLSX • Template",
-    "downloadUrl": "https://drive.google.com/",
-    "accessMode": "donation"
-  }
-}
+{}
