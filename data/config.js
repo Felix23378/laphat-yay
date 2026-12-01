@@ -24,12 +24,11 @@ export const SITE_CONFIG = {
     fbPageUrl: "https://www.facebook.com/",
     avatarEmoji: "🍵",
     kpay: {
-      accountName: "U / Daw Your Name",
-      // Leave "" if you prefer QR-only without showing a copyable phone number
-      phone: "09 123 456 789",
-      // Replace this path with your actual KPay QR PNG/JPG in ./assets/
-      qrImage: "./assets/kpay-qr-placeholder.svg",
-      qrDownloadFilename: "kpay-laphat-yay-qr.png",
+      accountName: "",
+      // Leave "" for QR-only mode without showing a separate name/phone box
+      phone: "",
+      qrImage: "./assets/kpay-qr.jpg",
+      qrDownloadFilename: "kpay-laphat-yay-qr.jpg",
     },
   },
 

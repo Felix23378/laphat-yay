@@ -125,6 +125,7 @@ function renderBrandAndKpayMeta() {
   // KPay QR & Account Details
   const qrImg = document.getElementById("kpayQrImage");
   const saveQrBtn = document.getElementById("btnSaveQr");
+  const accMetaEl = document.getElementById("kpayAccountMeta");
   const accNameEl = document.getElementById("kpayAccountName");
   const accPhoneEl = document.getElementById("kpayAccountPhone");
   const copyPhoneBtn = document.getElementById("btnCopyPhone");
@@ -134,12 +135,20 @@ function renderBrandAndKpayMeta() {
     saveQrBtn.href = creator.kpay.qrImage;
     saveQrBtn.setAttribute(
       "download",
-      creator.kpay.qrDownloadFilename || "kpay-qr.png"
+      creator.kpay.qrDownloadFilename || "kpay-qr.jpg"
     );
   }
-  if (accNameEl) accNameEl.textContent = creator.kpay.accountName || "";
 
+  const accName = (creator.kpay.accountName || "").trim();
   const phone = (creator.kpay.phone || "").trim();
+
+  if (accMetaEl) {
+    accMetaEl.style.display = accName || phone ? "block" : "none";
+  }
+  if (accNameEl) {
+    accNameEl.textContent = accName;
+    accNameEl.style.display = accName ? "block" : "none";
+  }
   if (accPhoneEl && copyPhoneBtn) {
     if (phone) {
       accPhoneEl.textContent = phone;
