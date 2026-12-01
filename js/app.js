@@ -30,28 +30,28 @@ function t(key) {
   return TRANSLATIONS[state.lang]?.[key] ?? TRANSLATIONS.my[key] ?? key;
 }
 
-function resolveResource() {
+function resolveRoute() {
   const params = new URLSearchParams(window.location.search);
-  const encoded = params.get("d");
-  if (encoded) {
-    return decodeResourcePayload(encoded);
+  const hasEncoded = params.has("d");
+  const hasSlug = params.has("r");
+
+  if (hasEncoded) {
+    const decoded = decodeResourcePayload(params.get("d"));
+    return decoded
+      ? { mode: "resource", resource: decoded }
+      : { mode: "invalid", resource: null };
   }
 
-  const slug = params.get("r");
-  if (slug) {
-    const match = SITE_CONFIG.resources[slug];
-    if (match && isSafeHttpUrl(match.downloadUrl)) {
-      return match;
-    }
-    return null;
+  if (hasSlug) {
+    const slug = params.get("r");
+    const match = slug ? SITE_CONFIG.resources[slug] : null;
+    return match && isSafeHttpUrl(match.downloadUrl)
+      ? { mode: "resource", resource: match }
+      : { mode: "invalid", resource: null };
   }
 
-  // Fallback to default configured sample resource when visiting homepage directly
-  const fallback = SITE_CONFIG.resources[SITE_CONFIG.defaultResourceSlug];
-  if (fallback && isSafeHttpUrl(fallback.downloadUrl)) {
-    return fallback;
-  }
-  return null;
+  // Bare root URL (no generated ?d= or ?r= link): show welcome / direct-tip home
+  return { mode: "home", resource: null };
 }
 
 function showToast(message) {
@@ -106,19 +106,21 @@ function renderBrandAndKpayMeta() {
     creatorNameEl.textContent = activePageName;
   }
 
+  const homeFbEl = document.getElementById("btnHomeFb");
   const hasFb = isSafeHttpUrl(activeFbUrl);
   if (brandLink) {
     brandLink.href = hasFb ? activeFbUrl : "#";
     if (!hasFb) brandLink.removeAttribute("target");
   }
-  if (followFbEl) {
+  [followFbEl, homeFbEl].forEach((fbBtn) => {
+    if (!fbBtn) return;
     if (hasFb) {
-      followFbEl.href = activeFbUrl;
-      followFbEl.style.display = "inline-flex";
+      fbBtn.href = activeFbUrl;
+      fbBtn.style.display = "inline-flex";
     } else {
-      followFbEl.style.display = "none";
+      fbBtn.style.display = "none";
     }
-  }
+  });
 
   // KPay QR & Account Details
   const qrImg = document.getElementById("kpayQrImage");
@@ -152,7 +154,23 @@ function renderBrandAndKpayMeta() {
 
 function renderResourceContent() {
   const res = state.resource;
-  if (!res) return;
+  const kpayMini = document.getElementById("kpayResourceMini");
+  const switchFreeWrap = document.getElementById("switchToFreeWrap");
+  const doneLabel = document.getElementById("btnDoneLabel");
+  const dlWrap = document.getElementById("downloadResourceWrap");
+
+  if (!res) {
+    if (kpayMini) kpayMini.style.display = "none";
+    if (switchFreeWrap) switchFreeWrap.style.display = "none";
+    if (doneLabel) doneLabel.textContent = t("btnDoneTipOnly");
+    if (dlWrap) dlWrap.style.display = "none";
+    return;
+  }
+
+  if (kpayMini) kpayMini.style.display = "flex";
+  if (switchFreeWrap) switchFreeWrap.style.display = "block";
+  if (doneLabel) doneLabel.textContent = t("btnDone");
+  if (dlWrap) dlWrap.style.display = "block";
 
   const title = getResourceTitle(res);
   const desc = getResourceDesc(res);
@@ -228,7 +246,8 @@ function renderDownloadCopy() {
   const body = document.getElementById("downloadBody");
   const treatLaterBtn = document.getElementById("btnTreatLater");
 
-  const isSupporter = state.downloadOrigin === "supporter";
+  const hasResource = Boolean(state.resource);
+  const isSupporter = state.downloadOrigin === "supporter" || !hasResource;
   if (circle) {
     circle.textContent = isSupporter ? "☕" : "📥";
     circle.className = `status-circle ${isSupporter ? "is-supporter" : "is-free"}`;
@@ -239,9 +258,13 @@ function renderDownloadCopy() {
       : t("thankYouFreeTitle");
   }
   if (body) {
-    body.textContent = isSupporter
-      ? t("thankYouSupporterBody")
-      : t("thankYouFreeBody");
+    if (!hasResource) {
+      body.textContent = t("thankYouTipOnlyBody");
+    } else {
+      body.textContent = isSupporter
+        ? t("thankYouSupporterBody")
+        : t("thankYouFreeBody");
+    }
   }
   if (treatLaterBtn) {
     treatLaterBtn.style.display = isSupporter ? "none" : "inline-block";
@@ -279,6 +302,7 @@ function applyTranslations() {
 function goToStep(stepName) {
   state.step = stepName;
   const sections = {
+    home: document.getElementById("stepHome"),
     landing: document.getElementById("stepLanding"),
     kpay: document.getElementById("stepKpay"),
     download: document.getElementById("stepDownload"),
@@ -332,6 +356,11 @@ function bindEvents() {
     });
   });
 
+  // Home (bare URL) -> Direct Tip via KPay
+  document.getElementById("btnDirectTip")?.addEventListener("click", () => {
+    goToStep("kpay");
+  });
+
   // Step 1 -> Yes (Show KPay QR)
   document.getElementById("btnYesTea")?.addEventListener("click", () => {
     goToStep("kpay");
@@ -344,9 +373,9 @@ function bindEvents() {
     goToStep("download");
   });
 
-  // Step 2 -> Back to Landing
+  // Step 2 -> Back to Landing (or Home if no resource)
   document.getElementById("btnBackToLanding")?.addEventListener("click", () => {
-    goToStep("landing");
+    goToStep(state.resource ? "landing" : "home");
   });
 
   // Step 2 -> Save QR toast hint
@@ -380,14 +409,17 @@ function bindEvents() {
 }
 
 function init() {
-  state.resource = resolveResource();
+  const route = resolveRoute();
+  state.resource = route.resource;
   bindEvents();
   applyTranslations();
 
-  if (!state.resource) {
-    goToStep("error");
-  } else {
+  if (route.mode === "resource") {
     goToStep("landing");
+  } else if (route.mode === "home") {
+    goToStep("home");
+  } else {
+    goToStep("error");
   }
 }
 

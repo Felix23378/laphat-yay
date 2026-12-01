@@ -46,6 +46,14 @@ export const TRANSLATIONS = {
     followFbBtn: "Facebook Page တွင် ဆက်လက်အားပေးရန်",
     footerNote: "လက်ဖက်ရည်တိုက်ပါ • မြန်မာဖန်တီးသူများအတွက်",
     builderLinkText: "ဖန်တီးသူ လင့်ခ်လုပ်ရန်",
+    homeWelcomeTitle: "လက်ဖက်ရည်တိုက်ပါ မှ ကြိုဆိုပါတယ် ☕",
+    homeWelcomeBody:
+      "Facebook Page မှ မျှဝေထားသော အခမဲ့ဖိုင်များကို ရယူလိုပါက Facebook Post ထဲမှ ဖိုင်လင့်ခ်ကို တိုက်ရိုက်နှိပ်၍ ဝင်ရောက်ပေးပါ။ ဖန်တီးသူကို လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးချင်ပါကလည်း အောက်ကနေ တိုက်ရိုက်အားပေးနိုင်ပါတယ်နော်။",
+    btnDirectTip: "လက်ဖက်ရည်တစ်ခွက် တိုက်မယ် ☕",
+    btnDoneTipOnly: "လွှဲပြီးပါပြီ (Done)",
+    thankYouTipOnlyBody:
+      "သင့်ရဲ့ အားပေးမှုက နောက်ထပ် အသုံးဝင်ဖိုင်တွေ ဆက်လက်မျှဝေဖို့ အားအင်ဖြစ်စေပါတယ်။ ကျေးဇူးအများကြီးတင်ပါတယ်ဗျာ!",
+    btnBackHome: "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်",
     invalidResourceTitle: "ဖိုင်လင့်ခ် မပြည့်စုံပါ",
     invalidResourceBody:
       "ဖွင့်လိုက်သော လင့်ခ်သည် ပျက်စီးနေနိုင်ပါသည်။ Facebook Post မှ လင့်ခ်ကို ပြန်လည်နှိပ်ပေးပါ။",
@@ -127,6 +135,14 @@ export const TRANSLATIONS = {
     followFbBtn: "Follow our Facebook Page",
     footerNote: "Buy Me a Laphat Yay • Made for Myanmar Creators",
     builderLinkText: "Creator Link Builder",
+    homeWelcomeTitle: "Welcome to Buy Me a Laphat Yay ☕",
+    homeWelcomeBody:
+      "To download a free resource, please open the shared link directly from our Facebook post. Or if you'd just like to treat the creator to a cup of tea right now, you can support directly below!",
+    btnDirectTip: "Buy a Cup of Tea ☕",
+    btnDoneTipOnly: "Done — I've Sent Tea",
+    thankYouTipOnlyBody:
+      "Your kindness keeps free resources coming for the community. Thank you so much for your support!",
+    btnBackHome: "Back to Home",
     invalidResourceTitle: "Resource link looks incomplete",
     invalidResourceBody:
       "This download link seems invalid or corrupted. Please try clicking the link from the Facebook post again.",
