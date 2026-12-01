@@ -30,7 +30,18 @@ function t(key) {
   return TRANSLATIONS[state.lang]?.[key] ?? TRANSLATIONS.my[key] ?? key;
 }
 
-function resolveRoute() {
+async function fetchJsonResources() {
+  try {
+    const res = await fetch("./data/resources.json", { cache: "no-cache" });
+    if (!res.ok) return {};
+    const data = await res.json();
+    return data && typeof data === "object" ? data : {};
+  } catch {
+    return {};
+  }
+}
+
+async function resolveRoute() {
   const params = new URLSearchParams(window.location.search);
   const hasEncoded = params.has("d");
   const hasSlug = params.has("r");
@@ -43,11 +54,21 @@ function resolveRoute() {
   }
 
   if (hasSlug) {
-    const slug = params.get("r");
-    const match = slug ? SITE_CONFIG.resources[slug] : null;
-    return match && isSafeHttpUrl(match.downloadUrl)
-      ? { mode: "resource", resource: match }
-      : { mode: "invalid", resource: null };
+    const slug = (params.get("r") || "").trim();
+    if (!slug) return { mode: "invalid", resource: null };
+
+    const jsonCatalog = await fetchJsonResources();
+    const match = jsonCatalog[slug] || SITE_CONFIG.resources[slug] || null;
+    if (match && isSafeHttpUrl(match.downloadUrl)) {
+      return {
+        mode: "resource",
+        resource: {
+          ...match,
+          pageUrl: isSafeHttpUrl(match.pageUrl) ? match.pageUrl.trim() : "",
+        },
+      };
+    }
+    return { mode: "invalid", resource: null };
   }
 
   // Bare root URL (no generated ?d= or ?r= link): show Myanmar Creators Coming Soon homepage
@@ -422,11 +443,11 @@ function bindEvents() {
   });
 }
 
-function init() {
-  const route = resolveRoute();
+async function init() {
+  bindEvents();
+  const route = await resolveRoute();
   state.resource = route.resource;
   state.step = route.mode === "resource" ? "landing" : route.mode === "comingSoon" ? "comingSoon" : "error";
-  bindEvents();
   applyTranslations();
 
   const brandPill = document.getElementById("creatorBrandLink");
