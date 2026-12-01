@@ -1,0 +1,166 @@
+/**
+ * Bilingual UI strings — Myanmar Unicode (primary) & English (optional toggle)
+ */
+export const TRANSLATIONS = {
+  my: {
+    pageTitle: "လက်ဖက်ရည်တိုက်ပါ ☕",
+    sharedResourceLabel: "မျှဝေထားသော အခမဲ့ဖိုင်",
+    teaPromptTitle: "လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕",
+    teaPromptSubtitle:
+      "ဒီဖိုင်လေးက သင့်အတွက် အသုံးဝင်တယ်ဆိုရင် ဖန်တီးသူကို လက်ဖက်ရည်တစ်ခွက်လောက် စေတနာအလျောက် တိုက်ပြီး အားပေးနိုင်ပါတယ်။ မတိုက်လည်း အခမဲ့ အေးဆေး ဒေါင်းလုဒ်ယူလို့ရပါတယ်နော်။",
+    btnYesTea: "တိုက်မယ် (Yes) ☕",
+    btnYesSub: "KPay QR ဖြင့် စေတနာအလျောက် အားပေးမည်",
+    btnNoFree: "မတိုက်တော့ပါ — အခမဲ့ရယူမည် (No)",
+    btnNoSub: "အားနာစရာမလိုပါ၊ ဖိုင်ကို တိုက်ရိုက်ဒေါင်းလုဒ်ယူနိုင်ပါတယ်",
+
+    // Step 2: KPay QR Screen
+    backBtn: "နောက်သို့",
+    kpayHeading: "လက်ဖက်ရည်ဖိုး KPay ဖြင့် ပေးပို့ရန်",
+    kpaySubheading:
+      "တိုက်ချင်တဲ့ ခွက်အရေအတွက်ကို ရွေးပြီး အောက်က KPay QR ကို စကန်ဖတ်၍ လွှဲပေးနိုင်ပါတယ်။",
+    selectCupsLabel: "လက်ဖက်ရည် ဘယ်နှစ်ခွက် တိုက်မလဲ?",
+    suggestedAmountPrefix: "ရွေးထားသော ပမာဏ",
+    anyAmountHint: "စေတနာရှိသလောက် ပမာဏ လွှဲနိုင်ပါတယ်",
+    kpayBadge: "KBZPay QR ဖြင့် စကန်ဖတ်ရန်",
+    kpayNameLabel: "အကောင့်အမည်",
+    kpayPhoneLabel: "KPay ဖုန်းနံပါတ်",
+    btnSaveQr: "QR ပုံသိမ်းမည်",
+    btnCopyPhone: "နံပါတ်ကူးမည်",
+    copiedToast: "KPay နံပါတ် ကူးယူပြီးပါပြီ ✓",
+    savedQrToast: "QR ပုံ သိမ်းဆည်းနေပါပြီ — KBZPay မှ Scan > Album ဖြင့် ဖတ်နိုင်ပါတယ်",
+    mobileTip:
+      "💡 ဖုန်းတစ်လုံးတည်း သုံးနေပါက \"QR ပုံသိမ်းမည်\" ကိုနှိပ်ပြီး KBZPay App ထဲရှိ Scan ➔ Album မှ ရွေးချယ်လွှဲနိုင်ပါတယ်။",
+    btnDone: "လွှဲပြီးပါပြီ — ဒေါင်းလုဒ်ယူမည် (Done)",
+    switchToFreeLink: "အခမဲ့ပဲ ဒေါင်းလုဒ်ယူချင်ပါသလား?",
+
+    // Step 3: Download Ready Screen
+    thankYouSupporterTitle: "လက်ဖက်ရည် တိုက်တဲ့အတွက် ကျေးဇူးအများကြီးတင်ပါတယ်! 💛",
+    thankYouSupporterBody:
+      "သင့်ရဲ့ အားပေးမှုက နောက်ထပ် အသုံးဝင်ဖိုင်တွေ ဆက်လက်မျှဝေဖို့ အားအင်ဖြစ်စေပါတယ်။ အောက်က ခလုတ်ကိုနှိပ်ပြီး ဖိုင်ကို ဒေါင်းလုဒ်ရယူနိုင်ပါပြီ။",
+    thankYouFreeTitle: "ဖိုင်ဒေါင်းလုဒ်ယူရန် အသင့်ဖြစ်ပါပြီ! 📥",
+    thankYouFreeBody:
+      "Page ကို လာရောက်အားပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ အောက်က ခလုတ်ကိုနှိပ်ပြီး ဖိုင်ကို အခမဲ့ ရယူနိုင်ပါပြီ။",
+    btnDownloadNow: "ဖိုင်ဒေါင်းလုဒ်ရယူရန်",
+    downloadHint: "လင့်ခ်အသစ် (New Tab) တွင် ဖွင့်ပေးပါမည်",
+    stillWantTeaLink: "စိတ်ပြောင်းပြီး လက်ဖက်ရည်တိုက်ချင်ပါသလား? ☕",
+    followFbBtn: "Facebook Page တွင် ဆက်လက်အားပေးရန်",
+    footerNote: "လက်ဖက်ရည်တိုက်ပါ • မြန်မာဖန်တီးသူများအတွက်",
+    builderLinkText: "ဖန်တီးသူ လင့်ခ်လုပ်ရန်",
+    invalidResourceTitle: "ဖိုင်လင့်ခ် မပြည့်စုံပါ",
+    invalidResourceBody:
+      "ဖွင့်လိုက်သော လင့်ခ်သည် ပျက်စီးနေနိုင်ပါသည်။ Facebook Post မှ လင့်ခ်ကို ပြန်လည်နှိပ်ပေးပါ။",
+
+    // Link Builder Page
+    builderPageTitle: "Facebook Post အတွက် လင့်ခ်ပြုလုပ်ရန် — လက်ဖက်ရည်တိုက်ပါ",
+    builderHeading: "Facebook Post လင့်ခ် ပြုလုပ်ရန် 🫖",
+    builderSubtitle:
+      "ကုဒ်ပြင်စရာမလိုဘဲ အခမဲ့ဖိုင်အသစ်တင်တိုင်း ဒီနေရာကနေ ချက်ချင်း လင့်ခ်ထုတ်ပြီး Facebook Post မှာ တင်နိုင်ပါတယ်။",
+    fieldTitleMy: "ဖိုင်ခေါင်းစဉ် (မြန်မာလို) *",
+    fieldTitleMyPlaceholder: "ဥပမာ - Canva Design Template အခမဲ့ ၅၀ ခု",
+    fieldTitleEn: "ဖိုင်ခေါင်းစဉ် (အင်္ဂလိပ်လို — မထည့်လည်းရ)",
+    fieldTitleEnPlaceholder: "e.g., 50 Free Canva Design Templates",
+    fieldDescMy: "ဖိုင်အကြောင်း အတိုချုပ် (မထည့်လည်းရ)",
+    fieldDescMyPlaceholder: "ဥပမာ - လုပ်ငန်းသုံး ပို့စ်ဒီဇိုင်းများ အလွယ်တကူ ပြင်သုံးနိုင်ပါတယ်",
+    fieldBadge: "ဖိုင် / လင့်ခ် အမျိုးအစား (မထည့်လည်းရ)",
+    fieldBadgePlaceholder: "ဥပမာ - Template • Notion • Video • ZIP • PDF (မထည့်လည်းရ)",
+    fieldUrl: "ဒေါင်းလုဒ် / ရယူရန် လင့်ခ် (Google Drive / Notion / Telegram / Website စသည်) *",
+    fieldUrlPlaceholder: "https://drive.google.com/file/d/...",
+    fieldPageName: "Facebook Page အမည် (မထည့်လည်းရ)",
+    fieldPageNamePlaceholder: "ဥပမာ - My Learning Hub",
+    fieldPageUrl: "Facebook Page လင့်ခ် (မထည့်လည်းရ)",
+    fieldPageUrlPlaceholder: "https://www.facebook.com/yourpage",
+    pageUrlErrorMsg: "Facebook Page လင့်ခ်သည် http:// သို့မဟုတ် https:// ဖြင့် စရပါမည်။",
+    btnGenerateLink: "Facebook တင်ရန် လင့်ခ်ထုတ်မည်",
+    generatedResultLabel: "Facebook Post တွင် တင်ရန် အသင့်သုံး လင့်ခ်",
+    btnCopyGenerated: "လင့်ခ်ကူးမည်",
+    btnPreviewLink: "စမ်းဖွင့်ကြည့်မည်",
+    copiedLinkToast: "လင့်ခ် ကူးယူပြီးပါပြီ! Facebook Post မှာ Paste လုပ်နိုင်ပါပြီ ✓",
+    urlErrorMsg: "ကျေးဇူးပြု၍ http:// သို့မဟုတ် https:// ပါသော ဒေါင်းလုဒ်လင့်ခ် အမှန်ထည့်ပါ။",
+    titleErrorMsg: "ကျေးဇူးပြု၍ ဖိုင်ခေါင်းစဉ် ထည့်သွင်းပါ။",
+    configSnippetTitle: "အတိုကောက် လင့်ခ် (?r=slug) လိုချင်ပါက data/config.js တွင် ထည့်ရန်",
+    btnCopySnippet: "Config ကုဒ်ကူးမည်",
+    copiedSnippetToast: "Config ကုဒ် ကူးယူပြီးပါပြီ ✓",
+    backToHome: "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်",
+  },
+
+  en: {
+    pageTitle: "Buy Me a Laphat Yay? ☕",
+    sharedResourceLabel: "Free Shared Resource",
+    teaPromptTitle: "Would you like to buy me a Laphat Yay? ☕",
+    teaPromptSubtitle:
+      "If this free resource helps you, you can treat the creator to a cup of Myanmar tea via KPay. Or feel completely free to skip and download right away!",
+    btnYesTea: "Yes, buy a cup of tea ☕",
+    btnYesSub: "Support via KPay QR with any amount you like",
+    btnNoFree: "No thanks — Free Download",
+    btnNoSub: "Totally okay! Go straight to your free download",
+
+    // Step 2: KPay QR Screen
+    backBtn: "Back",
+    kpayHeading: "Send a Laphat Yay via KPay",
+    kpaySubheading:
+      "Choose how many cups you'd like to treat, scan the KPay QR below, and tap Done to open your download.",
+    selectCupsLabel: "How many cups of tea?",
+    suggestedAmountPrefix: "Suggested amount",
+    anyAmountHint: "Send any amount from your heart",
+    kpayBadge: "Scan with KBZPay",
+    kpayNameLabel: "Account Name",
+    kpayPhoneLabel: "KPay Phone",
+    btnSaveQr: "Save QR Image",
+    btnCopyPhone: "Copy Number",
+    copiedToast: "KPay number copied ✓",
+    savedQrToast: "Saving QR image — open KBZPay > Scan > Album to pay",
+    mobileTip:
+      "💡 On the same phone? Tap \"Save QR Image\" and open KBZPay ➔ Scan ➔ Album to select the QR from your gallery.",
+    btnDone: "Done — Go to Download",
+    switchToFreeLink: "Prefer to download for free instead?",
+
+    // Step 3: Download Ready Screen
+    thankYouSupporterTitle: "Thank you so much for the Laphat Yay! 💛",
+    thankYouSupporterBody:
+      "Your kindness keeps free resources coming for the community. Tap the button below to grab your file.",
+    thankYouFreeTitle: "Your free download is ready! 📥",
+    thankYouFreeBody:
+      "Thanks for following our Facebook page! Tap the button below to download your resource for free.",
+    btnDownloadNow: "Download Resource",
+    downloadHint: "Opens in a new tab",
+    stillWantTeaLink: "Changed your mind? Treat a cup of tea ☕",
+    followFbBtn: "Follow our Facebook Page",
+    footerNote: "Buy Me a Laphat Yay • Made for Myanmar Creators",
+    builderLinkText: "Creator Link Builder",
+    invalidResourceTitle: "Resource link looks incomplete",
+    invalidResourceBody:
+      "This download link seems invalid or corrupted. Please try clicking the link from the Facebook post again.",
+
+    // Link Builder Page
+    builderPageTitle: "Facebook Link Builder — Buy Me a Laphat Yay",
+    builderHeading: "Facebook Post Link Builder 🫖",
+    builderSubtitle:
+      "Create a shareable Laphat Yay link for any new freebie in seconds — no coding needed.",
+    fieldTitleMy: "Resource Title (Myanmar) *",
+    fieldTitleMyPlaceholder: "e.g., Canva Design Template အခမဲ့ ၅၀ ခု",
+    fieldTitleEn: "Resource Title (English — optional)",
+    fieldTitleEnPlaceholder: "e.g., 50 Free Canva Design Templates",
+    fieldDescMy: "Short Description (optional)",
+    fieldDescMyPlaceholder: "Briefly describe what followers will get",
+    fieldBadge: "Resource Type Badge (optional)",
+    fieldBadgePlaceholder: "e.g., Template • Notion • Video • ZIP • PDF",
+    fieldUrl: "Resource / Download URL (Google Drive, Notion, Telegram, Website, etc.) *",
+    fieldUrlPlaceholder: "https://drive.google.com/file/d/...",
+    fieldPageName: "Facebook Page Name (optional)",
+    fieldPageNamePlaceholder: "e.g., My Learning Hub",
+    fieldPageUrl: "Facebook Page URL (optional)",
+    fieldPageUrlPlaceholder: "https://www.facebook.com/yourpage",
+    pageUrlErrorMsg: "Facebook Page URL must start with http:// or https://.",
+    btnGenerateLink: "Generate Facebook Link",
+    generatedResultLabel: "Ready-to-Share Link for Facebook Post",
+    btnCopyGenerated: "Copy Link",
+    btnPreviewLink: "Preview Link",
+    copiedLinkToast: "Link copied! Paste it straight into your Facebook post ✓",
+    urlErrorMsg: "Please enter a valid download URL starting with http:// or https://.",
+    titleErrorMsg: "Please enter a resource title.",
+    configSnippetTitle: "Optional: Short Slug Entry (?r=slug) for data/config.js",
+    btnCopySnippet: "Copy Config Snippet",
+    copiedSnippetToast: "Config snippet copied ✓",
+    backToHome: "Back to Visitor Page",
+  },
+};

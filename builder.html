@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Facebook Post အတွက် လင့်ခ်ပြုလုပ်ရန် — လက်ဖက်ရည်တိုက်ပါ</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#7c421e" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand-pill" href="./index.html">
+          <span class="brand-avatar" aria-hidden="true">🫖</span>
+          <span class="brand-text">
+            <span id="builderBrandName" class="brand-name">လက်ဖက်ရည်တိုက်ပါ</span>
+            <span class="brand-sub" data-i18n="builderLinkText">
+              ဖန်တီးသူ လင့်ခ်လုပ်ရန်
+            </span>
+          </span>
+        </a>
+
+        <div
+          id="langToggleWrap"
+          class="lang-toggle"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="my"
+            aria-pressed="true"
+          >
+            မြန်မာ
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
+      </header>
+
+      <main class="main-card">
+        <div class="kpay-header">
+          <h1 style="margin: 0 0 6px; font-size: clamp(1.25rem, 3.8vw, 1.6rem); color: var(--tea-dark);" data-i18n="builderHeading">
+            Facebook Post လင့်ခ် ပြုလုပ်ရန် 🫖
+          </h1>
+          <p data-i18n="builderSubtitle"></p>
+        </div>
+
+        <form id="builderForm" class="form-grid" novalidate>
+          <div class="form-grid form-grid-2col">
+            <div class="form-field">
+              <label for="inputTitleMy" data-i18n="fieldTitleMy"></label>
+              <input
+                id="inputTitleMy"
+                type="text"
+                class="form-input"
+                required
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="inputTitleEn" data-i18n="fieldTitleEn"></label>
+              <input
+                id="inputTitleEn"
+                type="text"
+                class="form-input"
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="inputDescMy" data-i18n="fieldDescMy"></label>
+            <textarea id="inputDescMy" class="form-textarea"></textarea>
+          </div>
+
+          <div class="form-grid form-grid-2col">
+            <div class="form-field">
+              <label for="inputBadge" data-i18n="fieldBadge"></label>
+              <input
+                id="inputBadge"
+                type="text"
+                class="form-input"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="inputUrl" data-i18n="fieldUrl"></label>
+              <input
+                id="inputUrl"
+                type="url"
+                class="form-input"
+                required
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="form-grid form-grid-2col">
+            <div class="form-field">
+              <label for="inputPageName" data-i18n="fieldPageName"></label>
+              <input
+                id="inputPageName"
+                type="text"
+                class="form-input"
+                autocomplete="organization"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="inputPageUrl" data-i18n="fieldPageUrl"></label>
+              <input
+                id="inputPageUrl"
+                type="url"
+                class="form-input"
+                autocomplete="url"
+              />
+            </div>
+          </div>
+
+          <div id="formError" class="form-error" role="alert"></div>
+
+          <button type="submit" class="choice-btn choice-btn-yes" style="min-height: 54px;">
+            <span class="choice-main-label" data-i18n="btnGenerateLink">
+              Facebook တင်ရန် လင့်ခ်ထုတ်မည်
+            </span>
+          </button>
+        </form>
+
+        <!-- Generated Link Output -->
+        <section id="resultCard" class="result-card" aria-live="polite">
+          <strong data-i18n="generatedResultLabel">
+            Facebook Post တွင် တင်ရန် အသင့်သုံး လင့်ခ်
+          </strong>
+          <div id="generatedUrlText" class="result-url-box"></div>
+
+          <div class="result-actions">
+            <button id="btnCopyGenerated" type="button" class="btn-done-primary" style="min-height: 46px; width: auto; flex: 1;">
+              📋 <span data-i18n="btnCopyGenerated">လင့်ခ်ကူးမည်</span>
+            </button>
+            <a
+              id="btnPreviewGenerated"
+              class="btn-fb-outline"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              style="min-height: 46px;"
+            >
+              👁 <span data-i18n="btnPreviewLink">စမ်းဖွင့်ကြည့်မည်</span>
+            </a>
+          </div>
+
+          <!-- Optional Short Slug Snippet for data/config.js -->
+          <details class="snippet-details">
+            <summary data-i18n="configSnippetTitle">
+              အတိုကောက် လင့်ခ် (?r=slug) လိုချင်ပါက data/config.js တွင် ထည့်ရန်
+            </summary>
+            <pre id="configSnippetCode" class="snippet-pre"></pre>
+            <button id="btnCopySnippet" type="button" class="helper-btn">
+              📋 <span data-i18n="btnCopySnippet">Config ကုဒ်ကူးမည်</span>
+            </button>
+          </details>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a href="./index.html" data-i18n="backToHome">ပင်မစာမျက်နှာသို့ ပြန်သွားရန်</a>
+        <span>•</span>
+        <span data-i18n="footerNote">လက်ဖက်ရည်တိုက်ပါ • မြန်မာဖန်တီးသူများအတွက်</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/builder.js"></script>
+  </body>
+</html>

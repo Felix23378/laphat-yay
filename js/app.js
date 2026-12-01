@@ -1,0 +1,394 @@
+import { SITE_CONFIG } from "../data/config.js";
+import { TRANSLATIONS } from "./i18n.js";
+import { decodeResourcePayload, isSafeHttpUrl } from "./codec.js";
+
+const state = {
+  lang: loadInitialLang(),
+  step: "landing", // "landing" | "kpay" | "download" | "error"
+  downloadOrigin: "free", // "supporter" | "free"
+  selectedPresetId: SITE_CONFIG.teaPresets[0]?.id || "cup-1",
+  resource: null,
+};
+
+let toastTimer = null;
+
+function loadInitialLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get("lang");
+  if (urlLang === "my" || urlLang === "en") return urlLang;
+
+  try {
+    const saved = localStorage.getItem("laphat_yay_lang");
+    if (saved === "my" || saved === "en") return saved;
+  } catch {
+    // Ignore storage errors in restricted webviews
+  }
+  return SITE_CONFIG.defaultLang || "my";
+}
+
+function t(key) {
+  return TRANSLATIONS[state.lang]?.[key] ?? TRANSLATIONS.my[key] ?? key;
+}
+
+function resolveResource() {
+  const params = new URLSearchParams(window.location.search);
+  const encoded = params.get("d");
+  if (encoded) {
+    return decodeResourcePayload(encoded);
+  }
+
+  const slug = params.get("r");
+  if (slug) {
+    const match = SITE_CONFIG.resources[slug];
+    if (match && isSafeHttpUrl(match.downloadUrl)) {
+      return match;
+    }
+    return null;
+  }
+
+  // Fallback to default configured sample resource when visiting homepage directly
+  const fallback = SITE_CONFIG.resources[SITE_CONFIG.defaultResourceSlug];
+  if (fallback && isSafeHttpUrl(fallback.downloadUrl)) {
+    return fallback;
+  }
+  return null;
+}
+
+function showToast(message) {
+  const toastEl = document.getElementById("toast");
+  if (!toastEl) return;
+  toastEl.textContent = message;
+  toastEl.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove("is-visible");
+  }, 2800);
+}
+
+function getResourceTitle(res) {
+  if (!res) return "";
+  return state.lang === "en"
+    ? res.titleEn || res.titleMy
+    : res.titleMy || res.titleEn;
+}
+
+function getResourceDesc(res) {
+  if (!res) return "";
+  return state.lang === "en"
+    ? res.descEn || res.descMy
+    : res.descMy || res.descEn;
+}
+
+function renderBrandAndKpayMeta() {
+  const { creator } = SITE_CONFIG;
+  const isEn = state.lang === "en";
+
+  const brandLink = document.getElementById("creatorBrandLink");
+  const avatarEl = document.getElementById("creatorAvatar");
+  const siteBrandTitleEl = document.getElementById("siteBrandTitle");
+  const creatorNameEl = document.getElementById("creatorName");
+  const followFbEl = document.getElementById("btnFollowFb");
+
+  const activePageName =
+    state.resource?.pageName ||
+    (isEn
+      ? creator.nameEn || creator.nameMy
+      : creator.nameMy || creator.nameEn);
+  const activeFbUrl = state.resource?.pageUrl || creator.fbPageUrl;
+
+  if (avatarEl) avatarEl.textContent = creator.avatarEmoji || "🍵";
+  if (siteBrandTitleEl) {
+    siteBrandTitleEl.textContent = isEn
+      ? SITE_CONFIG.siteNameEn
+      : SITE_CONFIG.siteNameMy;
+  }
+  if (creatorNameEl) {
+    creatorNameEl.textContent = activePageName;
+  }
+
+  const hasFb = isSafeHttpUrl(activeFbUrl);
+  if (brandLink) {
+    brandLink.href = hasFb ? activeFbUrl : "#";
+    if (!hasFb) brandLink.removeAttribute("target");
+  }
+  if (followFbEl) {
+    if (hasFb) {
+      followFbEl.href = activeFbUrl;
+      followFbEl.style.display = "inline-flex";
+    } else {
+      followFbEl.style.display = "none";
+    }
+  }
+
+  // KPay QR & Account Details
+  const qrImg = document.getElementById("kpayQrImage");
+  const saveQrBtn = document.getElementById("btnSaveQr");
+  const accNameEl = document.getElementById("kpayAccountName");
+  const accPhoneEl = document.getElementById("kpayAccountPhone");
+  const copyPhoneBtn = document.getElementById("btnCopyPhone");
+
+  if (qrImg) qrImg.src = creator.kpay.qrImage;
+  if (saveQrBtn) {
+    saveQrBtn.href = creator.kpay.qrImage;
+    saveQrBtn.setAttribute(
+      "download",
+      creator.kpay.qrDownloadFilename || "kpay-qr.png"
+    );
+  }
+  if (accNameEl) accNameEl.textContent = creator.kpay.accountName || "";
+
+  const phone = (creator.kpay.phone || "").trim();
+  if (accPhoneEl && copyPhoneBtn) {
+    if (phone) {
+      accPhoneEl.textContent = phone;
+      accPhoneEl.style.display = "block";
+      copyPhoneBtn.style.display = "inline-flex";
+    } else {
+      accPhoneEl.style.display = "none";
+      copyPhoneBtn.style.display = "none";
+    }
+  }
+}
+
+function renderResourceContent() {
+  const res = state.resource;
+  if (!res) return;
+
+  const title = getResourceTitle(res);
+  const desc = getResourceDesc(res);
+
+  const titleEl = document.getElementById("resourceTitle");
+  const descEl = document.getElementById("resourceDesc");
+  const badgeEl = document.getElementById("resourceBadge");
+  const kpayResTitle = document.getElementById("kpayResourceTitle");
+  const dlResTitle = document.getElementById("downloadResourceTitle");
+  const dlBtn = document.getElementById("btnDownloadLink");
+
+  if (titleEl) titleEl.textContent = title;
+  if (descEl) {
+    descEl.textContent = desc;
+    descEl.style.display = desc ? "block" : "none";
+  }
+  if (badgeEl) {
+    if (res.fileBadge) {
+      badgeEl.textContent = res.fileBadge;
+      badgeEl.style.display = "inline-flex";
+    } else {
+      badgeEl.style.display = "none";
+    }
+  }
+  if (kpayResTitle) kpayResTitle.textContent = title;
+  if (dlResTitle) dlResTitle.textContent = title;
+  if (dlBtn) dlBtn.href = res.downloadUrl;
+}
+
+function renderTeaPresets() {
+  const grid = document.getElementById("presetGrid");
+  const summaryVal = document.getElementById("selectedAmountDisplay");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+  const isEn = state.lang === "en";
+
+  SITE_CONFIG.teaPresets.forEach((preset) => {
+    const isSelected = preset.id === state.selectedPresetId;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `preset-card${isSelected ? " is-selected" : ""}`;
+    btn.setAttribute("role", "radio");
+    btn.setAttribute("aria-checked", String(isSelected));
+    btn.dataset.presetId = preset.id;
+
+    btn.innerHTML = `
+      <span class="preset-icon" aria-hidden="true">${preset.icon}</span>
+      <span class="preset-title">${isEn ? preset.labelEn : preset.labelMy}</span>
+      <span class="preset-amount">${isEn ? preset.amountEn : preset.amountMy}</span>
+    `;
+
+    btn.addEventListener("click", () => {
+      state.selectedPresetId = preset.id;
+      renderTeaPresets();
+    });
+
+    grid.appendChild(btn);
+
+    if (isSelected && summaryVal) {
+      summaryVal.textContent = preset.amount
+        ? isEn
+          ? preset.amountEn
+          : preset.amountMy
+        : t("anyAmountHint");
+    }
+  });
+}
+
+function renderDownloadCopy() {
+  const circle = document.getElementById("downloadStatusCircle");
+  const heading = document.getElementById("downloadHeading");
+  const body = document.getElementById("downloadBody");
+  const treatLaterBtn = document.getElementById("btnTreatLater");
+
+  const isSupporter = state.downloadOrigin === "supporter";
+  if (circle) {
+    circle.textContent = isSupporter ? "☕" : "📥";
+    circle.className = `status-circle ${isSupporter ? "is-supporter" : "is-free"}`;
+  }
+  if (heading) {
+    heading.textContent = isSupporter
+      ? t("thankYouSupporterTitle")
+      : t("thankYouFreeTitle");
+  }
+  if (body) {
+    body.textContent = isSupporter
+      ? t("thankYouSupporterBody")
+      : t("thankYouFreeBody");
+  }
+  if (treatLaterBtn) {
+    treatLaterBtn.style.display = isSupporter ? "none" : "inline-block";
+  }
+}
+
+function applyTranslations() {
+  document.documentElement.lang = state.lang;
+  document.title = t("pageTitle");
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    el.textContent = t(key);
+  });
+
+  // Update language toggle active state
+  const toggleWrap = document.getElementById("langToggleWrap");
+  if (toggleWrap) {
+    toggleWrap.style.display = SITE_CONFIG.enableLangToggle
+      ? "inline-flex"
+      : "none";
+  }
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    const active = btn.dataset.lang === state.lang;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  renderBrandAndKpayMeta();
+  renderResourceContent();
+  renderTeaPresets();
+  renderDownloadCopy();
+}
+
+function goToStep(stepName) {
+  state.step = stepName;
+  const sections = {
+    landing: document.getElementById("stepLanding"),
+    kpay: document.getElementById("stepKpay"),
+    download: document.getElementById("stepDownload"),
+    error: document.getElementById("stepError"),
+  };
+
+  Object.entries(sections).forEach(([key, el]) => {
+    if (!el) return;
+    el.classList.toggle("is-active", key === stepName);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function copyPhoneNumber() {
+  const rawPhone = (SITE_CONFIG.creator.kpay.phone || "").replace(/\s+/g, "");
+  if (!rawPhone) return;
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(rawPhone);
+    } else {
+      const temp = document.createElement("textarea");
+      temp.value = rawPhone;
+      temp.style.position = "fixed";
+      temp.style.opacity = "0";
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+    showToast(t("copiedToast"));
+  } catch {
+    showToast(rawPhone);
+  }
+}
+
+function bindEvents() {
+  // Language switcher
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.dataset.lang;
+      if (nextLang !== "my" && nextLang !== "en") return;
+      state.lang = nextLang;
+      try {
+        localStorage.setItem("laphat_yay_lang", nextLang);
+      } catch {
+        // Ignore storage errors
+      }
+      applyTranslations();
+    });
+  });
+
+  // Step 1 -> Yes (Show KPay QR)
+  document.getElementById("btnYesTea")?.addEventListener("click", () => {
+    goToStep("kpay");
+  });
+
+  // Step 1 -> No (Direct Free Download)
+  document.getElementById("btnNoFree")?.addEventListener("click", () => {
+    state.downloadOrigin = "free";
+    renderDownloadCopy();
+    goToStep("download");
+  });
+
+  // Step 2 -> Back to Landing
+  document.getElementById("btnBackToLanding")?.addEventListener("click", () => {
+    goToStep("landing");
+  });
+
+  // Step 2 -> Save QR toast hint
+  document.getElementById("btnSaveQr")?.addEventListener("click", () => {
+    showToast(t("savedQrToast"));
+  });
+
+  // Step 2 -> Copy KPay Phone Number
+  document
+    .getElementById("btnCopyPhone")
+    ?.addEventListener("click", copyPhoneNumber);
+
+  // Step 2 -> Pure 1-Tap Done Button -> Supporter Download Screen
+  document.getElementById("btnDoneKpay")?.addEventListener("click", () => {
+    state.downloadOrigin = "supporter";
+    renderDownloadCopy();
+    goToStep("download");
+  });
+
+  // Step 2 -> Switch to Free Download
+  document.getElementById("btnSwitchToFree")?.addEventListener("click", () => {
+    state.downloadOrigin = "free";
+    renderDownloadCopy();
+    goToStep("download");
+  });
+
+  // Step 3 -> Changed mind after choosing Free
+  document.getElementById("btnTreatLater")?.addEventListener("click", () => {
+    goToStep("kpay");
+  });
+}
+
+function init() {
+  state.resource = resolveResource();
+  bindEvents();
+  applyTranslations();
+
+  if (!state.resource) {
+    goToStep("error");
+  } else {
+    goToStep("landing");
+  }
+}
+
+init();

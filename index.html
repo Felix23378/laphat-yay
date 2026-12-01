@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>လက်ဖက်ရည်တိုက်ပါ ☕</title>
+    <meta
+      name="description"
+      content="Facebook Page မှ မျှဝေထားသော အခမဲ့ အသုံးဝင်ဖိုင်များကို ရယူပြီး ဖန်တီးသူကို လက်ဖက်ရည်တစ်ခွက် စေတနာအလျောက် တိုက်နိုင်ပါသည်။"
+    />
+
+    <!-- Open Graph Meta Tags for Facebook Link Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="လက်ဖက်ရည်တိုက်ပါ — အခမဲ့ဖိုင် ဒေါင်းလုဒ်ရယူရန် ☕" />
+    <meta
+      property="og:description"
+      content="ဖိုင်ကို အခမဲ့ရယူနိုင်သလို စေတနာရှိပါက KPay ဖြင့် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးနိုင်ပါတယ်။"
+    />
+    <meta name="theme-color" content="#7c421e" />
+
+    <!-- Myanmar Unicode & Clean Sans Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Top Bar: Creator Identity + Language Switcher -->
+      <header class="topbar">
+        <a
+          id="creatorBrandLink"
+          class="brand-pill"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span id="creatorAvatar" class="brand-avatar" aria-hidden="true">🍵</span>
+          <span class="brand-text">
+            <span id="siteBrandTitle" class="brand-name">လက်ဖက်ရည်တိုက်ပါ</span>
+            <span id="creatorName" class="brand-sub">ဖန်တီးသူ Page အမည်</span>
+          </span>
+        </a>
+
+        <div
+          id="langToggleWrap"
+          class="lang-toggle"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="my"
+            aria-pressed="true"
+          >
+            မြန်မာ
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            data-lang="en"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Step Card -->
+      <main class="main-card" aria-live="polite">
+        <!-- STEP 1: Resource Info & Yes/No Laphat Yay Prompt -->
+        <section id="stepLanding" class="step-section is-active">
+          <div class="resource-box">
+            <div class="resource-meta-row">
+              <span class="resource-eyebrow" data-i18n="sharedResourceLabel">
+                မျှဝေထားသော အခမဲ့ဖိုင်
+              </span>
+              <span id="resourceBadge" class="file-badge">အခမဲ့ဖိုင်</span>
+            </div>
+            <h1 id="resourceTitle" class="resource-title"></h1>
+            <p id="resourceDesc" class="resource-desc"></p>
+          </div>
+
+          <div class="hero-tea">
+            <div class="tea-art-wrap">
+              <img
+                src="./assets/laphat-yay.svg"
+                alt="Myanmar Laphat Yay Tea Cup"
+                width="152"
+                height="135"
+              />
+            </div>
+            <h2 class="prompt-heading" data-i18n="teaPromptTitle">
+              လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕
+            </h2>
+            <p class="prompt-subtitle" data-i18n="teaPromptSubtitle"></p>
+          </div>
+
+          <div class="choice-stack">
+            <button
+              id="btnYesTea"
+              type="button"
+              class="choice-btn choice-btn-yes"
+            >
+              <span class="choice-main-label" data-i18n="btnYesTea">
+                တိုက်မယ် (Yes) ☕
+              </span>
+              <span class="choice-sub-label" data-i18n="btnYesSub"></span>
+            </button>
+
+            <button
+              id="btnNoFree"
+              type="button"
+              class="choice-btn choice-btn-no"
+            >
+              <span class="choice-main-label" data-i18n="btnNoFree">
+                မတိုက်တော့ပါ — အခမဲ့ရယူမည် (No)
+              </span>
+              <span class="choice-sub-label" data-i18n="btnNoSub"></span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: KPay QR & Preset Tea Cups -->
+        <section id="stepKpay" class="step-section">
+          <div class="step-nav-row">
+            <button id="btnBackToLanding" type="button" class="back-btn">
+              ← <span data-i18n="backBtn">နောက်သို့</span>
+            </button>
+          </div>
+
+          <div class="resource-mini">
+            <span class="resource-mini-icon" aria-hidden="true">🎁</span>
+            <span id="kpayResourceTitle" class="resource-mini-title"></span>
+          </div>
+
+          <div class="kpay-header">
+            <h2 data-i18n="kpayHeading">လက်ဖက်ရည်ဖိုး KPay ဖြင့် ပေးပို့ရန်</h2>
+            <p data-i18n="kpaySubheading"></p>
+          </div>
+
+          <div class="kpay-layout">
+            <!-- Left Column: Preset Tea Cup Selector -->
+            <div>
+              <span class="section-label" data-i18n="selectCupsLabel">
+                လက်ဖက်ရည် ဘယ်နှစ်ခွက် တိုက်မလဲ?
+              </span>
+              <div
+                id="presetGrid"
+                class="preset-grid"
+                role="radiogroup"
+                aria-label="Tea cup amount presets"
+              ></div>
+
+              <div class="selected-summary">
+                <span
+                  class="selected-summary-label"
+                  data-i18n="suggestedAmountPrefix"
+                >
+                  ရွေးထားသော ပမာဏ
+                </span>
+                <span id="selectedAmountDisplay" class="selected-summary-value">
+                  ၁၅,၀၀၀ ကျပ်
+                </span>
+              </div>
+
+              <div class="mobile-tip-box" data-i18n="mobileTip"></div>
+            </div>
+
+            <!-- Right Column: KPay QR Card -->
+            <div class="kpay-qr-card">
+              <div class="kpay-qr-banner">
+                <span aria-hidden="true">📱</span>
+                <span data-i18n="kpayBadge">KBZPay QR ဖြင့် စကန်ဖတ်ရန်</span>
+              </div>
+              <div class="kpay-qr-body">
+                <div class="kpay-qr-frame">
+                  <img
+                    id="kpayQrImage"
+                    src="./assets/kpay-qr-placeholder.svg"
+                    alt="KBZPay QR Code"
+                  />
+                </div>
+
+                <div class="kpay-account-meta">
+                  <div id="kpayAccountName" class="kpay-account-name"></div>
+                  <div id="kpayAccountPhone" class="kpay-account-phone"></div>
+                </div>
+
+                <div class="kpay-helper-actions">
+                  <a
+                    id="btnSaveQr"
+                    class="helper-btn"
+                    href="./assets/kpay-qr-placeholder.svg"
+                    download="kpay-laphat-yay-qr.png"
+                  >
+                    ⬇ <span data-i18n="btnSaveQr">QR ပုံသိမ်းမည်</span>
+                  </a>
+                  <button
+                    id="btnCopyPhone"
+                    type="button"
+                    class="helper-btn"
+                  >
+                    📋 <span data-i18n="btnCopyPhone">နံပါတ်ကူးမည်</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pure 1-Tap Done Button -->
+          <div class="done-area">
+            <button id="btnDoneKpay" type="button" class="btn-done-primary">
+              ✓ <span data-i18n="btnDone">လွှဲပြီးပါပြီ — ဒေါင်းလုဒ်ယူမည် (Done)</span>
+            </button>
+            <div>
+              <button
+                id="btnSwitchToFree"
+                type="button"
+                class="subtle-link-btn"
+                data-i18n="switchToFreeLink"
+              >
+                အခမဲ့ပဲ ဒေါင်းလုဒ်ယူချင်ပါသလား?
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: Download Ready -->
+        <section id="stepDownload" class="step-section">
+          <div class="download-hero">
+            <div
+              id="downloadStatusCircle"
+              class="status-circle is-supporter"
+              aria-hidden="true"
+            >
+              ☕
+            </div>
+            <h2 id="downloadHeading" class="download-title"></h2>
+            <p id="downloadBody" class="download-body"></p>
+
+            <div class="resource-mini" style="max-width: 480px; margin: 0 auto 20px;">
+              <span class="resource-mini-icon" aria-hidden="true">🎁</span>
+              <span id="downloadResourceTitle" class="resource-mini-title"></span>
+            </div>
+
+            <a
+              id="btnDownloadLink"
+              class="btn-download-cta"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">📥</span>
+              <span data-i18n="btnDownloadNow">ဖိုင်ဒေါင်းလုဒ်ရယူရန်</span>
+            </a>
+            <p class="download-hint" data-i18n="downloadHint"></p>
+
+            <div class="post-download-actions">
+              <a
+                id="btnFollowFb"
+                class="btn-fb-outline"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span aria-hidden="true">👍</span>
+                <span data-i18n="followFbBtn">Facebook Page တွင် ဆက်လက်အားပေးရန်</span>
+              </a>
+
+              <button
+                id="btnTreatLater"
+                type="button"
+                class="subtle-link-btn"
+                data-i18n="stillWantTeaLink"
+              >
+                စိတ်ပြောင်းပြီး လက်ဖက်ရည်တိုက်ချင်ပါသလား? ☕
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fallback Error State for Broken Links -->
+        <section id="stepError" class="step-section">
+          <div class="error-panel">
+            <div style="font-size: 2.5rem;" aria-hidden="true">🫖</div>
+            <h2 data-i18n="invalidResourceTitle">ဖိုင်လင့်ခ် မပြည့်စုံပါ</h2>
+            <p data-i18n="invalidResourceBody"></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span data-i18n="footerNote">လက်ဖက်ရည်တိုက်ပါ • မြန်မာဖန်တီးသူများအတွက်</span>
+        <span>•</span>
+        <a href="./builder.html" data-i18n="builderLinkText">ဖန်တီးသူ လင့်ခ်လုပ်ရန်</a>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
