@@ -54,6 +54,23 @@ export const TRANSLATIONS = {
     thankYouTipOnlyBody:
       "သင့်ရဲ့ အားပေးမှုက နောက်ထပ် အသုံးဝင်ဖိုင်တွေ ဆက်လက်မျှဝေဖို့ အားအင်ဖြစ်စေပါတယ်။ ကျေးဇူးအများကြီးတင်ပါတယ်ဗျာ!",
     btnBackHome: "ပင်မစာမျက်နှာသို့ ပြန်သွားရန်",
+    csBadge: "မကြာမီ လာမည် • Coming Soon",
+    csTitleTop: "မြန်မာဖန်တီးသူများအတွက်",
+    csTitleAccent: "လက်ဖက်ရည်တိုက်ပါ ☕",
+    csSubtitle:
+      "Facebook နှင့် Social Media ပေါ်မှာ တန်ဖိုးရှိ အခမဲ့ဖိုင်များ၊ နည်းပညာနှင့် ဗဟုသုတများ မျှဝေနေကြတဲ့ မြန်မာ Creator များအတွက် KPay ဖြင့် အလွယ်တကူ အားပေးမှုရယူနိုင်မယ့် Platform အသစ် မကြာမီ ဖွင့်လှစ်ပါမည်။",
+    csFeat1Title: "လက်ဖက်ရည်ဖိုး အားပေးစနစ်",
+    csFeat1Desc:
+      "ပရိသတ်များမှ စေတနာအလျောက် KPay ဖြင့် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး Creator များကို အားပေးနိုင်မည်။",
+    csFeat2Title: "Creator တိုင်းအတွက် ကိုယ်ပိုင်လင့်ခ်",
+    csFeat2Desc:
+      "မိမိ၏ Facebook Post များတွင် မျှဝေလိုသော ဖိုင်နှင့် လင့်ခ်များအတွက် စက္ကန့်ပိုင်းအတွင်း လင့်ခ်ထုတ်နိုင်မည်။",
+    csFeat3Title: "အခမဲ့မှ Paid ဖိုင်များအထိ",
+    csFeat3Desc:
+      "အခမဲ့မျှဝေဖိုင်များသာမက နောက်ပိုင်းတွင် Paid Digital Resource များပါ တိုက်ရိုက်ရောင်းချနိုင်မည်။",
+    csVisitorNote:
+      "📌 Facebook Post မှ အခမဲ့ဖိုင် ရယူလိုသူများအနေဖြင့် Post တွင် တင်ထားသော ဖိုင်လင့်ခ်အပြည့်အစုံကို တိုက်ရိုက်နှိပ်၍ ဝင်ရောက်ပေးပါနော်။",
+    csBrandSub: "မြန်မာဖန်တီးသူများအတွက်",
     invalidResourceTitle: "လင့်ခ်အပြည့်အစုံ လိုအပ်ပါသည်",
     invalidResourceBody:
       "ဤစာမျက်နှာကို တိုက်ရိုက် ဝင်ရောက်၍မရပါ။ ကျေးဇူးပြု၍ Facebook Post တွင် မျှဝေထားသော ဖိုင်လင့်ခ်ကို တိုက်ရိုက်နှိပ်၍ ဖွင့်ပေးပါ။",
@@ -143,6 +160,23 @@ export const TRANSLATIONS = {
     thankYouTipOnlyBody:
       "Your kindness keeps free resources coming for the community. Thank you so much for your support!",
     btnBackHome: "Back to Home",
+    csBadge: "Coming Soon • Myanmar Creators",
+    csTitleTop: "Built for Myanmar Creators —",
+    csTitleAccent: "Buy Me a Laphat Yay ☕",
+    csSubtitle:
+      "A simple Myanmar-first platform where creators sharing valuable guides, templates, and knowledge on Facebook can receive Laphat Yay tips via KPay — launching publicly soon.",
+    csFeat1Title: "Effortless KPay Tea Tips",
+    csFeat1Desc:
+      "Let followers who love your free work treat you to a cup of Laphat Yay in seconds with KPay QR.",
+    csFeat2Title: "Creator Resource Links",
+    csFeat2Desc:
+      "Turn any shared guide, template, or resource into a friendly Myanmar-language supporter page.",
+    csFeat3Title: "Free to Paid Digital Goods",
+    csFeat3Desc:
+      "Start with voluntary donations today and grow seamlessly into paid digital products tomorrow.",
+    csVisitorNote:
+      "📌 Looking for a shared file? Please tap the full link posted directly on the creator's Facebook post.",
+    csBrandSub: "For Myanmar Creators",
     invalidResourceTitle: "Valid Resource Link Required",
     invalidResourceBody:
       "This page cannot be accessed directly. Please open the resource using the link shared on the Facebook post.",

@@ -50,8 +50,8 @@ function resolveRoute() {
       : { mode: "invalid", resource: null };
   }
 
-  // Bare root URL (no generated ?d= or ?r= link): block direct access to avoid confusion
-  return { mode: "invalid", resource: null };
+  // Bare root URL (no generated ?d= or ?r= link): show Myanmar Creators Coming Soon homepage
+  return { mode: "comingSoon", resource: null };
 }
 
 function showToast(message) {
@@ -89,12 +89,16 @@ function renderBrandAndKpayMeta() {
   const creatorNameEl = document.getElementById("creatorName");
   const followFbEl = document.getElementById("btnFollowFb");
 
-  const activePageName =
-    state.resource?.pageName ||
-    (isEn
-      ? creator.nameEn || creator.nameMy
-      : creator.nameMy || creator.nameEn);
-  const activeFbUrl = state.resource?.pageUrl || creator.fbPageUrl;
+  const isComingSoon = !state.resource && state.step === "comingSoon";
+  const activePageName = isComingSoon
+    ? t("csBrandSub")
+    : state.resource?.pageName ||
+      (isEn
+        ? creator.nameEn || creator.nameMy
+        : creator.nameMy || creator.nameEn);
+  const activeFbUrl = isComingSoon
+    ? ""
+    : state.resource?.pageUrl || creator.fbPageUrl;
 
   if (avatarEl) avatarEl.textContent = creator.avatarEmoji || "🍵";
   if (siteBrandTitleEl) {
@@ -110,6 +114,7 @@ function renderBrandAndKpayMeta() {
   const hasFb = isSafeHttpUrl(activeFbUrl);
   if (brandLink) {
     brandLink.href = hasFb ? activeFbUrl : "#";
+    brandLink.style.pointerEvents = hasFb ? "auto" : "none";
     if (!hasFb) brandLink.removeAttribute("target");
   }
   [followFbEl, homeFbEl].forEach((fbBtn) => {
@@ -311,7 +316,7 @@ function applyTranslations() {
 function goToStep(stepName) {
   state.step = stepName;
   const sections = {
-    home: document.getElementById("stepHome"),
+    comingSoon: document.getElementById("stepComingSoon"),
     landing: document.getElementById("stepLanding"),
     kpay: document.getElementById("stepKpay"),
     download: document.getElementById("stepDownload"),
@@ -420,6 +425,7 @@ function bindEvents() {
 function init() {
   const route = resolveRoute();
   state.resource = route.resource;
+  state.step = route.mode === "resource" ? "landing" : route.mode === "comingSoon" ? "comingSoon" : "error";
   bindEvents();
   applyTranslations();
 
@@ -427,6 +433,9 @@ function init() {
   if (route.mode === "resource") {
     if (brandPill) brandPill.style.visibility = "visible";
     goToStep("landing");
+  } else if (route.mode === "comingSoon") {
+    if (brandPill) brandPill.style.visibility = "visible";
+    goToStep("comingSoon");
   } else {
     if (brandPill) brandPill.style.visibility = "hidden";
     goToStep("error");
