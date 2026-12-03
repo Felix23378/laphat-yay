@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "../data/config.js";
-import { TRANSLATIONS } from "./i18n.js";
+import { TRANSLATIONS } from "./i18n.js?v=resource-types";
 import { decodeResourcePayload, isSafeHttpUrl } from "./codec.js";
 
 const state = {
@@ -26,8 +26,24 @@ function loadInitialLang() {
   return SITE_CONFIG.defaultLang || "my";
 }
 
+function isWebsiteResource(resource) {
+  if (!resource) return false;
+  if (resource.resourceType === "website") return true;
+  if (resource.resourceType === "file") return false;
+  const badge = resource.fileBadge || "";
+  if (/\b(?:website|web\s*app|online\s*tool)\b/i.test(badge)) return true;
+  if (/\b(?:pdf|docx?|xlsx?|pptx?|csv|zip|epub|mp3|wav|mp4|png|jpe?g|webp)\b/i.test(badge)) return false;
+  const url = new URL(resource.downloadUrl);
+  if (["drive.google.com", "docs.google.com"].includes(url.hostname)) return false;
+  return !/\.(?:pdf|docx?|xlsx?|pptx?|csv|zip|epub|mp3|wav|mp4|png|jpe?g|webp|txt)$/i.test(url.pathname);
+}
+
 function t(key) {
-  return TRANSLATIONS[state.lang]?.[key] ?? TRANSLATIONS.my[key] ?? key;
+  const copy = TRANSLATIONS[state.lang] ?? TRANSLATIONS.my;
+  if (isWebsiteResource(state.resource) && copy.website?.[key]) {
+    return copy.website[key];
+  }
+  return copy[key] ?? TRANSLATIONS.my[key] ?? key;
 }
 
 async function fetchJsonResources() {
@@ -232,7 +248,11 @@ function renderResourceContent() {
   }
   if (kpayResTitle) kpayResTitle.textContent = title;
   if (dlResTitle) dlResTitle.textContent = title;
-  if (dlBtn) dlBtn.href = res.downloadUrl;
+  if (dlBtn) {
+    dlBtn.href = res.downloadUrl;
+    const icon = dlBtn.querySelector('[aria-hidden="true"]');
+    if (icon) icon.textContent = isWebsiteResource(res) ? "↗" : "📥";
+  }
 }
 
 function renderTeaPresets() {
@@ -284,7 +304,7 @@ function renderDownloadCopy() {
   const hasResource = Boolean(state.resource);
   const isSupporter = state.downloadOrigin === "supporter" || !hasResource;
   if (circle) {
-    circle.textContent = isSupporter ? "☕" : "📥";
+    circle.textContent = isSupporter ? "☕" : isWebsiteResource(state.resource) ? "↗" : "📥";
     circle.className = `status-circle ${isSupporter ? "is-supporter" : "is-free"}`;
   }
   if (heading) {

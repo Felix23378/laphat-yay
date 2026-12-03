@@ -3,6 +3,18 @@
  */
 export const TRANSLATIONS = {
   my: {
+    website: {
+      "sharedResourceLabel": "မျှဝေထားတဲ့ အခမဲ့ ဝက်ဘ်ဆိုက်",
+      "teaPromptSubtitle": "ဒီဝက်ဘ်ဆိုက်လေးကို မျှဝေပေးတာ အသုံးဝင်ရင် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဖွင့်သုံးလို့ရပါတယ်။",
+      "btnNoFree": "အခမဲ့ ဖွင့်မယ်",
+      "btnNoSub": "လက်ဖက်ရည်မတိုက်ဘဲ ဝက်ဘ်ဆိုက်ကို ဖွင့်နိုင်ပါတယ်။",
+      "btnDone": "လွှဲပြီးပါပြီ၊ ဆက်သွားမယ်",
+      "switchToFreeLink": "အခမဲ့ပဲ ဖွင့်မယ်",
+      "thankYouSupporterBody": "အားပေးတဲ့အတွက် ကျေးဇူးတင်ပါတယ်။ အောက်က ခလုတ်ကို နှိပ်ပြီး ဝက်ဘ်ဆိုက်ကို ဖွင့်နိုင်ပါတယ်။",
+      "thankYouFreeTitle": "ဝက်ဘ်ဆိုက်ကို ဖွင့်လို့ရပါပြီ",
+      "thankYouFreeBody": "အောက်က ခလုတ်ကို နှိပ်ပြီး ဝက်ဘ်ဆိုက်ကို အခမဲ့ ဖွင့်နိုင်ပါတယ်။",
+      "btnDownloadNow": "ဝက်ဘ်ဆိုက် ဖွင့်မယ်"
+    },
     pageTitle: "လက်ဖက်ရည်တိုက်ပါ ☕",
     sharedResourceLabel: "မျှဝေထားသော အခမဲ့ဖိုင်",
     teaPromptTitle: "လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕",
@@ -109,6 +121,19 @@ export const TRANSLATIONS = {
   },
 
   en: {
+    website: {
+      "sharedResourceLabel": "Free Website",
+      "teaPromptSubtitle": "If this website is useful, you can thank the creator with a cup of tea. You can also open it for free without tipping.",
+      "btnNoFree": "Open for free",
+      "btnNoSub": "No tip required.",
+      "kpaySubheading": "Choose how many cups you’d like to buy, scan the KPay QR code, then tap Done to continue to the website.",
+      "btnDone": "Done, continue to the website",
+      "switchToFreeLink": "Open for free instead",
+      "thankYouSupporterBody": "Thanks for your support! Tap below to open the website.",
+      "thankYouFreeTitle": "Ready to open the website",
+      "thankYouFreeBody": "Use the button below to open the website for free.",
+      "btnDownloadNow": "Open Website"
+    },
     pageTitle: "Buy Me a Laphat Yay? ☕",
     sharedResourceLabel: "Free Shared Resource",
     teaPromptTitle: "Would you like to buy me a Laphat Yay? ☕",
