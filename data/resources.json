@@ -22,5 +22,17 @@
     "accessMode": "donation",
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr"
+  },
+  "cleanup-audio": {
+    "creatorId": "owner",
+    "titleMy": "အသံဖိုင်ထဲက နောက်ခံဆူညံသံ ဖျောက်ဖို့ cleanup.audio",
+    "titleEn": "cleanup.audio | Free Background Noise Remover",
+    "descMy": "အသံဖိုင်နဲ့ ဗီဒီယိုထဲက နောက်ခံဆူညံသံတွေကို အခမဲ့ လျှော့လို့ရပါတယ်။ ဖိုင်ဒေါင်းလုဒ်မဟုတ်ပါ။ အခမဲ့ရယူရန် နှိပ်ပြီး cleanup.audio ဝက်ဘ်ဆိုက်ကို ဖွင့်နိုင်ပါတယ်။ လက်ဖက်ရည်တိုက်ဖို့ မလိုပါဘူး။",
+    "descEn": "A free browser tool to reduce background noise in audio and video. This link opens the tool rather than downloading a file. Tipping is optional.",
+    "fileBadge": "အခမဲ့ Website",
+    "downloadUrl": "https://katana.video/cleanup-audio",
+    "accessMode": "donation",
+    "pageName": "Vibe Prompt",
+    "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr"
   }
 }
