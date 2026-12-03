@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from "../data/config.js";
-import { TRANSLATIONS } from "./i18n.js?v=resource-types";
+import { TRANSLATIONS } from "./i18n.js?v=page-name";
 import { decodeResourcePayload, isSafeHttpUrl } from "./codec.js";
 
 const state = {
@@ -38,12 +38,19 @@ function isWebsiteResource(resource) {
   return !/\.(?:pdf|docx?|xlsx?|pptx?|csv|zip|epub|mp3|wav|mp4|png|jpe?g|webp|txt)$/i.test(url.pathname);
 }
 
+function getPageName() {
+  const { nameMy, nameEn } = SITE_CONFIG.creator;
+  return state.resource?.pageName?.trim() ||
+    (state.lang === "en" ? nameEn || nameMy : nameMy || nameEn) ||
+    "Vibe Prompt";
+}
+
 function t(key) {
   const copy = TRANSLATIONS[state.lang] ?? TRANSLATIONS.my;
-  if (isWebsiteResource(state.resource) && copy.website?.[key]) {
-    return copy.website[key];
-  }
-  return copy[key] ?? TRANSLATIONS.my[key] ?? key;
+  const websiteCopy = isWebsiteResource(state.resource) ? copy.website?.[key] : undefined;
+  const resourceCopy = key === "footerNote" && state.resource ? copy.resourceFooterNote : undefined;
+  const value = websiteCopy ?? resourceCopy ?? copy[key] ?? TRANSLATIONS.my[key] ?? key;
+  return value.includes("{pageName}") ? value.split("{pageName}").join(getPageName()) : value;
 }
 
 async function fetchJsonResources() {
@@ -129,10 +136,7 @@ function renderBrandAndKpayMeta() {
   const isComingSoon = !state.resource && state.step === "comingSoon";
   const activePageName = isComingSoon
     ? t("csBrandSub")
-    : state.resource?.pageName ||
-      (isEn
-        ? creator.nameEn || creator.nameMy
-        : creator.nameMy || creator.nameEn);
+    : getPageName();
   const activeFbUrl = isComingSoon
     ? ""
     : state.resource?.pageUrl || creator.fbPageUrl;

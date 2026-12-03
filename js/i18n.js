@@ -5,7 +5,7 @@ export const TRANSLATIONS = {
   my: {
     website: {
       "sharedResourceLabel": "မျှဝေထားတဲ့ အခမဲ့ ဝက်ဘ်ဆိုက်",
-      "teaPromptSubtitle": "ဒီဝက်ဘ်ဆိုက်လေးကို မျှဝေပေးတာ အသုံးဝင်ရင် လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဖွင့်သုံးလို့ရပါတယ်။",
+      "teaPromptSubtitle": "ဒီဝက်ဘ်ဆိုက်လေး အသုံးဝင်ရင် {pageName} ကို လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဖွင့်သုံးလို့ရပါတယ်။",
       "btnNoFree": "အခမဲ့ ဖွင့်မယ်",
       "btnNoSub": "လက်ဖက်ရည်မတိုက်ဘဲ ဝက်ဘ်ဆိုက်ကို ဖွင့်နိုင်ပါတယ်။",
       "btnDone": "လွှဲပြီးပါပြီ၊ ဆက်သွားမယ်",
@@ -19,7 +19,7 @@ export const TRANSLATIONS = {
     sharedResourceLabel: "မျှဝေထားသော အခမဲ့ဖိုင်",
     teaPromptTitle: "လက်ဖက်ရည်တစ်ခွက် တိုက်မလားဗျာ? ☕",
     teaPromptSubtitle:
-      "ဒီဖိုင်လေးက သင့်အတွက် အသုံးဝင်တယ်ဆိုရင် ဖန်တီးသူကို လက်ဖက်ရည်တစ်ခွက်လောက် စေတနာအလျောက် တိုက်ပြီး အားပေးနိုင်ပါတယ်။ မတိုက်လည်း အခမဲ့ အေးဆေး ဒေါင်းလုဒ်ယူလို့ရပါတယ်နော်။",
+      "ဒီဖိုင်လေး အသုံးဝင်ရင် {pageName} ကို လက်ဖက်ရည်တစ်ခွက် တိုက်ပြီး အားပေးလို့ရပါတယ်။ မတိုက်လည်း အခမဲ့ ဒေါင်းလုဒ်ယူလို့ရပါတယ်။",
     btnYesTea: "တိုက်မယ် (Yes) ☕",
     btnYesSub: "KPay QR ဖြင့် စေတနာအလျောက် အားပေးမည်",
     btnNoFree: "မတိုက်တော့ပါ — အခမဲ့ရယူမည် (No)",
@@ -57,6 +57,7 @@ export const TRANSLATIONS = {
     stillWantTeaLink: "စိတ်ပြောင်းပြီး လက်ဖက်ရည်တိုက်ချင်ပါသလား? ☕",
     followFbBtn: "Facebook Page တွင် ဆက်လက်အားပေးရန်",
     footerNote: "လက်ဖက်ရည်တိုက်ပါ • မြန်မာဖန်တီးသူများအတွက်",
+    resourceFooterNote: "လက်ဖက်ရည်တိုက်ပါ • {pageName}",
     builderLinkText: "ဖန်တီးသူ လင့်ခ်လုပ်ရန်",
     homeWelcomeTitle: "လက်ဖက်ရည်တိုက်ပါ မှ ကြိုဆိုပါတယ် ☕",
     homeWelcomeBody:
@@ -123,7 +124,7 @@ export const TRANSLATIONS = {
   en: {
     website: {
       "sharedResourceLabel": "Free Website",
-      "teaPromptSubtitle": "If this website is useful, you can thank the creator with a cup of tea. You can also open it for free without tipping.",
+      "teaPromptSubtitle": "If this website is useful, you can thank {pageName} with a cup of tea. You can also open it for free without tipping.",
       "btnNoFree": "Open for free",
       "btnNoSub": "No tip required.",
       "kpaySubheading": "Choose how many cups you’d like to buy, scan the KPay QR code, then tap Done to continue to the website.",
@@ -138,7 +139,7 @@ export const TRANSLATIONS = {
     sharedResourceLabel: "Free Shared Resource",
     teaPromptTitle: "Would you like to buy me a Laphat Yay? ☕",
     teaPromptSubtitle:
-      "If this free resource helps you, you can treat the creator to a cup of Myanmar tea via KPay. Or feel completely free to skip and download right away!",
+      "If this free resource helps you, you can treat {pageName} to a cup of Myanmar tea via KPay. Or feel completely free to skip and download right away!",
     btnYesTea: "Yes, buy a cup of tea ☕",
     btnYesSub: "Support via KPay QR with any amount you like",
     btnNoFree: "No thanks — Free Download",
@@ -176,6 +177,7 @@ export const TRANSLATIONS = {
     stillWantTeaLink: "Changed your mind? Treat a cup of tea ☕",
     followFbBtn: "Follow our Facebook Page",
     footerNote: "Buy Me a Laphat Yay • Made for Myanmar Creators",
+    resourceFooterNote: "Buy Me a Laphat Yay • {pageName}",
     builderLinkText: "Creator Link Builder",
     homeWelcomeTitle: "Welcome to Buy Me a Laphat Yay ☕",
     homeWelcomeBody:
