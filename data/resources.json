@@ -52,14 +52,14 @@
   "voice-clone": {
     "creatorId": "owner",
     "titleMy": "ကိုယ့်မြန်မာအသံကို Clone လုပ်နည်း",
-    "titleEn": "Burmese Voice Clone Kit",
+    "titleEn": "Burmese Voice Clone Guide",
     "descMy": "",
     "descEn": "",
-    "fileBadge": "အခမဲ့ Website",
-    "downloadUrl": "https://felix23378.github.io/laphat-yay/resources/voice-clone/?v=2",
+    "fileBadge": "PDF",
+    "downloadUrl": "https://felix23378.github.io/laphat-yay/resources/voice-clone/?v=pdf",
     "accessMode": "donation",
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
-    "resourceType": "website"
+    "resourceType": "file"
   }
 }
