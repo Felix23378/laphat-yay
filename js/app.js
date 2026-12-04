@@ -1,6 +1,9 @@
 import { SITE_CONFIG } from "../data/config.js";
 import { TRANSLATIONS } from "./i18n.js?v=page-name";
 import { decodeResourcePayload, isSafeHttpUrl } from "./codec.js";
+import { teaAnalytics } from "./tea-analytics.js?v=1";
+
+const analytics = teaAnalytics();
 
 const state = {
   lang: loadInitialLang(),
@@ -72,7 +75,7 @@ async function resolveRoute() {
   if (hasEncoded) {
     const decoded = decodeResourcePayload(params.get("d"));
     return decoded
-      ? { mode: "resource", resource: decoded }
+      ? { mode: "resource", resource: decoded, analyticsKey: "generated-links" }
       : { mode: "invalid", resource: null };
   }
 
@@ -81,10 +84,13 @@ async function resolveRoute() {
     if (!slug) return { mode: "invalid", resource: null };
 
     const jsonCatalog = await fetchJsonResources();
-    const match = jsonCatalog[slug] || SITE_CONFIG.resources[slug] || null;
+    const match = Object.prototype.hasOwnProperty.call(jsonCatalog, slug)
+      ? jsonCatalog[slug]
+      : Object.prototype.hasOwnProperty.call(SITE_CONFIG.resources, slug) ? SITE_CONFIG.resources[slug] : null;
     if (match && isSafeHttpUrl(match.downloadUrl)) {
       return {
         mode: "resource",
+        analyticsKey: slug,
         resource: {
           ...match,
           pageUrl: isSafeHttpUrl(match.pageUrl) ? match.pageUrl.trim() : "",
@@ -422,6 +428,7 @@ function bindEvents() {
 
   // Step 1 -> Yes (Show KPay QR)
   document.getElementById("btnYesTea")?.addEventListener("click", () => {
+    analytics.track("tea_qr_open");
     goToStep("kpay");
   });
 
@@ -449,6 +456,7 @@ function bindEvents() {
 
   // Step 2 -> Pure 1-Tap Done Button -> Supporter Download Screen
   document.getElementById("btnDoneKpay")?.addEventListener("click", () => {
+    if (state.step === "kpay") analytics.track("tea_done_clicked");
     state.downloadOrigin = "supporter";
     renderDownloadCopy();
     goToStep("download");
@@ -463,8 +471,18 @@ function bindEvents() {
 
   // Step 3 -> Changed mind after choosing Free
   document.getElementById("btnTreatLater")?.addEventListener("click", () => {
+    analytics.track("tea_qr_open");
     goToStep("kpay");
   });
+
+  const trackResourceClick = (e) => {
+    if (e.defaultPrevented || (e.type === "auxclick" && e.button !== 1)) return;
+    if (state.step !== "download" || !state.resource) return;
+    analytics.track(isWebsiteResource(state.resource) ? "website_click" : "file_click");
+  };
+  const resourceLink = document.getElementById("btnDownloadLink");
+  resourceLink?.addEventListener("click", trackResourceClick);
+  resourceLink?.addEventListener("auxclick", trackResourceClick);
 }
 
 async function init() {
@@ -478,6 +496,10 @@ async function init() {
   if (route.mode === "resource") {
     if (brandPill) brandPill.style.visibility = "visible";
     goToStep("landing");
+    if (analytics.start(route)) {
+      const notice = document.getElementById("analyticsNotice");
+      if (notice) notice.hidden = false;
+    }
   } else if (route.mode === "comingSoon") {
     if (brandPill) brandPill.style.visibility = "visible";
     goToStep("comingSoon");
