@@ -46,9 +46,18 @@ select{width:100%;min-height:41px;padding:4px 9px}
 .small-actions{min-height:40px;margin-bottom:12px}
 .toggle{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 .toggle input{accent-color:var(--purple);width:17px;height:17px;margin:0}
-.download{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--purple);color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center;padding:9px 15px}
+.download{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--purple);color:#fff;font-weight:700;display:flex;justify-content:center;align-items:center;padding:9px 10px}
 .download[disabled]{opacity:.55;cursor:wait}
-.download span{font-size:20px}
+.export-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.download-jpeg{background:#eee5ff;color:#4e28a3;border:1px solid #d9c8f7}
+.prompt-card{margin-top:18px;padding:20px 22px;background:var(--surface);border:1px solid var(--line);border-radius:20px}
+.prompt-head{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.prompt-head h2{margin:0;font:800 clamp(1.18rem,4vw,1.65rem)/1.17 system-ui,sans-serif;color:var(--ink);letter-spacing:-.025em}
+.prompt-note{font-size:14px;color:var(--muted);margin:9px 0}
+.copy-button{background:#eee5ff;border:1px solid #d9c8f7;border-radius:10px;color:#4e28a3;font-size:14px;font-weight:700;padding:7px 11px;min-height:44px}
+#generalPrompt{font:400 16px/1.6 system-ui,sans-serif;min-height:118px}
+#copyStatus{margin-bottom:0}
+@media(max-width:630px){.prompt-card{padding:15px 14px;margin-top:12px}}
 .status{font-size:13px;color:#4a2792;margin:4px 0}
 .status:empty{display:none}
 .privacy{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin:8px 0 0}

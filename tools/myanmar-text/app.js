@@ -1,5 +1,5 @@
 'use strict';
-const el = Object.fromEntries(['canvas','file','filename','sample','headline','size','sizeOut','color','align','stroke','recenter','download','status','mode','dimensions'].map(id=>[id,document.getElementById(id)]));
+const el = Object.fromEntries(['canvas','file','filename','sample','headline','size','sizeOut','color','align','stroke','recenter','download','downloadJpeg','status','mode','dimensions'].map(id=>[id,document.getElementById(id)]));
 const ctx = el.canvas.getContext('2d',{alpha:false});
 const myNum = new Intl.NumberFormat('my-MM',{maximumFractionDigits:1});
 const sampleText='ကော်ဖီတစ်ခွက်နဲ့\nနေ့သစ်ကိုစမယ်';
@@ -8,7 +8,7 @@ let image=null, w=1080,h=1080, pos={x:.5,y:.29}, requestId=0, drawId=0, drag=nul
 let textBox=null, fontReady=false;
 const range = (v)=>Number(v)||9;
 function message(text){el.status.textContent=text;}
-function setBusy(){el.download.disabled=!loaded || !fontReady || saving;}
+function setBusy(){el.download.disabled=el.downloadJpeg.disabled=!loaded || !fontReady || saving;}
 function workSize(width,height) {
  const scale=Math.min(1,4096/Math.max(width,height),Math.sqrt(15e6/(width*height)));
  return {w:Math.max(1,Math.floor(width*scale)),h:Math.max(1,Math.floor(height*scale))};
@@ -124,20 +124,36 @@ el.canvas.addEventListener('keydown',e=>{
  const k=e.shiftKey?.05:.012;
  pos={x:clamp(textBox.x/w+v[0]*k,0,1),y:clamp(textBox.y/h+v[1]*k,0,1)};schedule();
 });
-el.download.addEventListener('click',()=>{
+function exportImage({mime,extension,label,quality}) {
  if(!loaded||!fontReady||saving)return;
- saving=true;setBusy();message('PNG ထုတ်နေပါတယ်…');
+ saving=true;setBusy();message(label+' ထုတ်နေပါတယ်…');
  const out=document.createElement('canvas');out.width=w;out.height=h;
- const c=out.getContext('2d',{alpha:false});scene(c);
+ const c=out.getContext('2d',{alpha:false});
  const dims=w+' × '+h+' px';
- out.toBlob(blob=>{
+ const finish=blob=>{
   out.width=1;out.height=1;saving=false;setBusy();
-  if(!blob){message('PNG ထုတ်မရပါ။ ပိုသေးတဲ့ပုံနဲ့ ပြန်စမ်းပါ။');return;}
+  if(!blob||blob.type!==mime){message(label+' ထုတ်မရပါ။ ပိုသေးတဲ့ပုံနဲ့ ပြန်စမ်းပါ။');return;}
   const url=URL.createObjectURL(blob), a=document.createElement('a');
-  a.href=url;a.download='vibe-prompt-myanmar-'+Date.now()+'.png';document.body.append(a);a.click();a.remove();
+  a.href=url;a.download='vibe-prompt-myanmar-'+Date.now()+'.'+extension;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  message('PNG ထုတ်ပြီးပါပြီ · '+dims);
- },'image/png');
+  message(label+' ထုတ်ပြီးပါပြီ · '+dims);
+ };
+ try {if(!c){finish(null);return;} scene(c);out.toBlob(finish,mime,quality);}
+ catch{finish(null);}
+}
+el.download.addEventListener('click',()=>exportImage({mime:'image/png',extension:'png',label:'PNG'}));
+el.downloadJpeg.addEventListener('click',()=>exportImage({mime:'image/jpeg',extension:'jpg',label:'JPEG',quality:.94}));
+const promptBox=document.getElementById('generalPrompt');
+const copyButton=document.getElementById('copyPrompt');
+const copyStatus=document.getElementById('copyStatus');
+copyButton.addEventListener('click',async()=>{
+ try {
+  await navigator.clipboard.writeText(promptBox.value);
+  copyStatus.textContent='Prompt ကူးပြီးပါပြီ။';
+ }catch{
+  promptBox.focus();promptBox.select();
+  copyStatus.textContent='Prompt ကို ရွေးပေးထားပါတယ်။ Copy နှိပ်ပြီး ကူးယူပါ။';
+ }
 });
 Promise.all([document.fonts.load('700 38px Myanmar','မြန်မာစာ'),document.fonts.load('400 16px Myanmar','မြန်မာစာ')]).then(()=>{
  fontReady=true;setBusy();schedule();

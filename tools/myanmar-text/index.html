@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ပုံပေါ် မြန်မာစာတင်ပြီး PNG အဖြစ် အခမဲ့သိမ်းပါ။ ပုံတွေကို server ဆီ မပို့ပါ။">
+<meta name="description" content="ပုံပေါ် မြန်မာစာတင်ပြီး PNG ဒါမှမဟုတ် JPEG အဖြစ် အခမဲ့သိမ်းပါ။ ပုံတွေကို server ဆီ မပို့ပါ။">
 <meta name="theme-color" content="#fcf7f4">
 <title>ပုံပေါ်စာတင် · Vibe Prompt</title>
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script src="./app.js?v=2" defer></script>
 </head>
 <body>
 <header class="shell mast">
@@ -15,7 +15,7 @@
   <span class="label">FREE CREATOR TOOL</span>
 </header>
 <main class="shell">
-  <div class="intro"><p class="sub">မြန်မာစာ ပုံတည်းဖြတ်ကိရိယာ</p><h1>ပုံပေါ်စာတင်</h1><p class="lead">ပုံရွေး၊ မြန်မာစာထည့်၊ လိုချင်တဲ့နေရာရွှေ့ပြီး PNG ထုတ်ပါ။</p></div>
+  <div class="intro"><p class="sub">မြန်မာစာ ပုံတည်းဖြတ်ကိရိယာ</p><h1>ပုံပေါ်စာတင်</h1><p class="lead">ပုံရွေး၊ မြန်မာစာထည့်၊ လိုချင်တဲ့နေရာရွှေ့ပြီး PNG ဒါမှမဟုတ် JPEG ထုတ်ပါ။</p></div>
   <div class="studio">
     <section class="stage" aria-label="ပုံအစမ်းကြည့်ရန်">
       <div class="stage-head"><span id="mode" class="stage-mode">နမူနာပုံ</span><span class="dimensions" id="dimensions">1080 × 1080 px</span></div>
@@ -41,11 +41,20 @@
         </div>
         <div class="small-actions"><label class="toggle"><input id="stroke" type="checkbox" checked> စာသားအနားကွပ်</label><button type="button" class="quiet" id="recenter">စာနေရာပြန်ထား</button></div>
       </div>
-      <button class="download" id="download" disabled>PNG သိမ်းမယ် <span aria-hidden="true">↓</span></button>
+      <div class="export-actions">
+        <button class="download" id="download" type="button" disabled>PNG သိမ်းမယ်</button>
+        <button class="download download-jpeg" id="downloadJpeg" type="button" disabled>JPEG သိမ်းမယ်</button>
+      </div>
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <p class="privacy"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg> ပုံနဲ့စာတွေ ဒီ browser ထဲမှာပဲ ပြင်ပါတယ်။</p>
     </section>
   </div>
+  <section class="prompt-card" aria-labelledby="prompt-title">
+    <div class="prompt-head"><div><p class="sub">AI ပုံထုတ်ဖို့</p><h2 id="prompt-title">General Prompt</h2></div><button type="button" id="copyPrompt" class="copy-button">Prompt ကူးမယ်</button></div>
+    <p class="prompt-note">ကွင်းခတ်ထားတဲ့ နေရာတွေကို ကိုယ်လိုချင်တဲ့အချက်တွေနဲ့ အစားထိုးပါ။</p>
+    <textarea readonly id="generalPrompt" rows="5" aria-label="ကူးသုံးရန် General Prompt" lang="en">Create a [4:5 portrait] background image for [type of post]. Feature [main subject] with [background, colors, and lighting]. Based on the composition, leave a clear, uncluttered area for a headline I’ll add later. The space can be at the top, bottom, left, or right, whichever keeps the subject clear and the layout balanced. Do not include any text in any language, letters, numbers, logos, or watermarks.</textarea>
+    <p id="copyStatus" class="status" role="status" aria-live="polite"></p>
+  </section>
 </main>
 <footer class="shell foot"><span>Vibe Prompt</span><span>အကောင့်မလို · အခမဲ့</span></footer>
 </body>
