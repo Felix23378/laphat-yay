@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ပုံပေါ် မြန်မာစာတင်ပြီး PNG အဖြစ် အခမဲ့သိမ်းပါ။ ပုံတွေကို server ဆီ မပို့ပါ။">
+<meta name="theme-color" content="#fcf7f4">
+<title>ပုံပေါ်စာတင် · Vibe Prompt</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="shell mast">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg width="19" height="22" fill="none" viewBox="0 0 19 22"><path fill="currentColor" d="M10 0 0 12h7l-1 10 13-14h-8l2-8z"/></svg></span> <span>Vibe Prompt</span></div>
+  <span class="label">FREE CREATOR TOOL</span>
+</header>
+<main class="shell">
+  <div class="intro"><p class="sub">မြန်မာစာ ပုံတည်းဖြတ်ကိရိယာ</p><h1>ပုံပေါ်စာတင်</h1><p class="lead">ပုံရွေး၊ မြန်မာစာထည့်၊ လိုချင်တဲ့နေရာရွှေ့ပြီး PNG ထုတ်ပါ။</p></div>
+  <div class="studio">
+    <section class="stage" aria-label="ပုံအစမ်းကြည့်ရန်">
+      <div class="stage-head"><span id="mode" class="stage-mode">နမူနာပုံ</span><span class="dimensions" id="dimensions">1080 × 1080 px</span></div>
+      <div class="canvas-wrap" id="frame"><canvas id="canvas" width="1080" height="1080" tabindex="0" aria-label="ပုံနဲ့ စာကို အစမ်းကြည့်ရန်။ မြားခလုတ်တွေနဲ့ စာနေရာရွှေ့နိုင်ပါတယ်။"></canvas></div>
+      <p class="stage-note">စာပေါ်ဖိပြီး ဆွဲရွှေ့ပါ။</p>
+    </section>
+    <section class="panel" aria-label="ပုံနဲ့စာ ပြင်ရန်">
+      <div class="fileRow">
+        <label class="fileButton" for="file"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> ကိုယ့်ပုံရွေးမယ်</label>
+        <input id="file" type="file" accept="image/*" class="visually-hidden">
+        <button type="button" id="sample" class="quiet">နမူနာပုံ</button>
+      </div>
+      <p class="fileHelp" id="filename">JPG၊ PNG၊ WebP</p>
+      <div class="controls">
+        <label class="field-label" for="headline">ပုံပေါ်တင်မယ့်စာ</label>
+        <textarea id="headline" maxlength="260" rows="3" spellcheck="false">ကော်ဖီတစ်ခွက်နဲ့
+နေ့သစ်ကိုစမယ်</textarea>
+        <div class="size-row"><label for="size">စာလုံးအရွယ်</label><output id="sizeOut">၉</output></div>
+        <input id="size" type="range" min="3" max="20" step="0.5" value="9">
+        <div class="appearance">
+          <div><label for="color" class="field-label">စာသားအရောင်</label><div class="swatches"><button class="swatch active" type="button" data-color="#fff6df" style="--tone:#fff6df" aria-label="နို့နှစ်ရောင်" aria-pressed="true"></button><button class="swatch" type="button" data-color="#171229" style="--tone:#171229" aria-label="အနက်ရောင်" aria-pressed="false"></button><button class="swatch" type="button" data-color="#ffd967" style="--tone:#ffd967" aria-label="အဝါရောင်" aria-pressed="false"></button><input type="color" id="color" value="#fff6df" aria-label="ကိုယ်ကြိုက်တဲ့ အရောင်ရွေးရန်"></div></div>
+          <div><label for="align" class="field-label">စာညှိရန်</label><select id="align"><option value="center">အလယ်</option><option value="left">ဘယ်</option><option value="right">ညာ</option></select></div>
+        </div>
+        <div class="small-actions"><label class="toggle"><input id="stroke" type="checkbox" checked> စာသားအနားကွပ်</label><button type="button" class="quiet" id="recenter">စာနေရာပြန်ထား</button></div>
+      </div>
+      <button class="download" id="download" disabled>PNG သိမ်းမယ် <span aria-hidden="true">↓</span></button>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <p class="privacy"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3"/></svg> ပုံနဲ့စာတွေ ဒီ browser ထဲမှာပဲ ပြင်ပါတယ်။</p>
+    </section>
+  </div>
+</main>
+<footer class="shell foot"><span>Vibe Prompt</span><span>အကောင့်မလို · အခမဲ့</span></footer>
+</body>
+</html>

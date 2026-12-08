@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+<defs>
+<linearGradient id="night" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#21113e"/><stop offset="1" stop-color="#261533"/></linearGradient>
+<radialGradient id="sun" cx=".33" cy=".26" r=".8"><stop stop-color="#ffde97"/><stop offset=".75" stop-color="#ffad80"/><stop offset="1" stop-color="#e48277"/></radialGradient>
+<linearGradient id="cup" x2="1" y2=".4"><stop stop-color="#ece0d5"/><stop offset=".58" stop-color="#fff1de"/><stop offset="1" stop-color="#dcb9b7"/></linearGradient>
+<pattern id="dot" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff6e2" opacity=".14"/></pattern>
+</defs>
+<path fill="url(#night)" d="M0 0h1080v1080H0z"/>
+<path fill="url(#dot)" d="M0 0h1080v1080H0z"/>
+<circle cx="786" cy="290" r="224" fill="url(#sun)" opacity=".97"/>
+<path d="M-20 527q320-212 657 40t490 66M-20 557q320-212 657 40t490 66M-20 587q320-212 657 40t490 66" fill="none" stroke="#9876ae" stroke-width="2" opacity=".41"/>
+<ellipse cx="687" cy="904" rx="325" ry="86" fill="#1a1025" opacity=".8"/>
+<ellipse cx="681" cy="874" rx="301" ry="74" fill="#a27480"/>
+<ellipse cx="681" cy="856" rx="301" ry="68" fill="#e0a5a0"/>
+<ellipse cx="681" cy="856" rx="231" ry="47" fill="#c59190"/>
+<path d="M835 637c136-34 157 70 92 120-26 23-76 35-105 26" fill="none" stroke="#d4b2ac" stroke-width="30"/>
+<path d="M835 638c130-32 144 68 86 110-25 20-68 34-95 28" fill="none" stroke="#f3d7c6" stroke-width="10"/>
+<path d="M470 615h388l-27 159q-20 80-105 96h-124q-86-15-105-96z" fill="url(#cup)"/>
+<ellipse cx="664" cy="616" rx="194" ry="59" fill="#fff1dc"/>
+<ellipse cx="664" cy="618" rx="174" ry="46" fill="#694152"/>
+<ellipse cx="664" cy="624" rx="156" ry="35" fill="#ad6d64"/>
+<path d="M598 625q25-35 71-5 43-35 70-3-12 25-68 34-51-3-73-26Z" fill="#ffd4aa"/>
+<path d="M638 543c-60-73 54-76 1-150m62 147c-37-61 35-73 6-123" fill="none" stroke="#fff3ee" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+</svg>
