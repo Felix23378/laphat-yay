@@ -61,5 +61,18 @@
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
     "resourceType": "file"
+  },
+  "myanmar-text": {
+    "creatorId": "owner",
+    "titleMy": "ပုံပေါ်စာရေး",
+    "titleEn": "Write Myanmar Text on Images",
+    "descMy": "",
+    "descEn": "",
+    "fileBadge": "အခမဲ့ Website",
+    "downloadUrl": "https://felix23378.github.io/laphat-yay/tools/myanmar-text/",
+    "accessMode": "donation",
+    "pageName": "Vibe Prompt",
+    "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
+    "resourceType": "website"
   }
 }
