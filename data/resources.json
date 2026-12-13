@@ -74,5 +74,18 @@
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
     "resourceType": "website"
+  },
+  "audiobook-guide": {
+    "creatorId": "owner",
+    "titleMy": "AI နဲ့ ကိုယ်ပိုင် Audiobook ဖန်တီးကြမယ်",
+    "titleEn": "The AI Audiobook Playbook",
+    "descMy": "English စာအုပ်ကို မြန်မာလို နားထောင်ဖို့ လိုက်လုပ်ရမယ့် အဆင့် ၄ ဆင့်နဲ့ ကူးသုံးနိုင်တဲ့ Prompt တွေ။",
+    "descEn": "Four steps and copyable prompts for making a Burmese audiobook.",
+    "fileBadge": "Free Guidebook 04 · PDF",
+    "downloadUrl": "https://felix23378.github.io/laphat-yay/resources/audiobook-guide/",
+    "accessMode": "donation",
+    "pageName": "Vibe Prompt",
+    "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
+    "resourceType": "file"
   }
 }
