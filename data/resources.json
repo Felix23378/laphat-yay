@@ -87,5 +87,18 @@
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
     "resourceType": "file"
+  },
+  "ai-employee-pack": {
+    "creatorId": "owner",
+    "titleMy": "AI ဝန်ထမ်း ၁၀ ယောက်စာ Prompts",
+    "titleEn": "The AI Employee Pack",
+    "descMy": "ကိုယ့်လုပ်ငန်းအတွက် အသင့်သုံး Prompt ၁၀ ခုနဲ့ Starter Task တွေ။ တစ်ခုချင်း ကူးသုံးလို့ရသလို ဖိုင်တစ်ခုလုံးလည်း အခမဲ့ ယူနိုင်ပါတယ်။",
+    "descEn": "Ten ready-to-use AI work prompts and starter tasks for your business.",
+    "fileBadge": "Vibe Prompt Resource 01 · TXT",
+    "downloadUrl": "https://felix23378.github.io/laphat-yay/resources/ai-employee-pack/",
+    "accessMode": "donation",
+    "pageName": "Vibe Prompt",
+    "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
+    "resourceType": "file"
   }
 }
