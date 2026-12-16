@@ -100,5 +100,18 @@
     "pageName": "Vibe Prompt",
     "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
     "resourceType": "file"
+  },
+  "personal-ai-assistant": {
+    "creatorId": "owner",
+    "titleMy": "ကိုယ်ပိုင် AI Assistant တစ်ယောက် တည်ဆောက်ကြမယ်",
+    "titleEn": "Personal AI Assistant Setup Kit",
+    "descMy": "ကိုယ်ပိုင် Profile တည်ဆောက်နည်း၊ နေ့စဉ်အလုပ်အစီအစဉ်၊ ငွေစာရင်းနဲ့ သတိပေးချက်တွေအတွက် ကူးသုံးနိုင်တဲ့ Prompt ၁၂ ခု။",
+    "descEn": "A practical setup guide and 12 copy-paste prompts for your own AI assistant.",
+    "fileBadge": "Free Guidebook 05 · PDF",
+    "downloadUrl": "https://felix23378.github.io/laphat-yay/resources/personal-ai-assistant/",
+    "accessMode": "donation",
+    "pageName": "Vibe Prompt",
+    "pageUrl": "https://www.facebook.com/share/153A3bjEkaN/?mibextid=wwXIfr",
+    "resourceType": "file"
   }
 }
